@@ -1,1 +1,61 @@
 # 532-Final
+# HydroGate: Evidence-Bounded Maintenance Decisions (ECE 532 final project)
+
+Yilong Peng, graduate track. Repository: https://github.com/1094357992/532
+
+HydroGate turns 17 multi-rate sensor channels from the UCI #447 hydraulic test rig into typed
+component-condition claims. Each claim carries provenance and a risk tier. A maintenance action is
+licensed only after every obligation for that tier passes; otherwise the system repairs, requests
+evidence, hands off, or defers.
+
+| Obligation | Source | medium (schedule) | high (continue) | critical (stop) |
+|---|---|:-:|:-:|:-:|
+| O1 per-channel integrity | checker C1 | ✓ | ✓ | ✓ |
+| O2 cross-modal physical balance | checker C2 | | ✓ | ✓ |
+| O3 calibrated confidence ≥ τ (0.80 / 0.90 / 0.95) | A2 | ✓ | ✓ | ✓ |
+| O4 causal signature matches grade | A3 | | | ✓ |
+| O5 singleton conformal set | A2 | | ✓ | ✓ |
+
+## Reproduction gate (CPU only, no network)
+
+```bash
+python3.13 -m venv .venv && . .venv/bin/activate
+pip install --require-hashes -r requirements.lock     # exact, hashed pins (requirements.txt = top-level pins)
+pytest -q
+python -m src.run --config config/smoke.yaml --device cpu
+python -m src.evaluate --config config/cpu.yaml --device cpu
+python -m utilities.verification.validate --strict experiments/receipt.json
+```
+
+The dataset archive is bundled in `data/`. On first use, `run`/`evaluate` check its SHA-256 against
+`data/manifest.json`, unpack it into `data/raw/`, and check every file hash (fail closed on any mismatch).
+`python scripts/fetch_data.py` does the same step explicitly.
+
+Each run writes `receipt.json`, `audit.json`, `compute.json` (wall time, peak memory), and
+`trace.jsonl.gz` (every decision) to `experiments/<run_id>/`, and mirrors the latest run to
+`experiments/`. `python -m src run|evaluate ...` is an equivalent spelling.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `config/` | `smoke.yaml` (fast end-to-end check), `cpu.yaml` (full CPU evaluation) |
+| `data/` | UCI #447 archive (CC BY 4.0, unmodified; see `data/README.md`), `manifest.json` (SHA-256 of archive and files) |
+| `src/` | `data`, `features` (A1), `model` (A2), `causal` (A3), `checkers` (C1, C2), `gate`, `inject`, `pipeline`, `receipt` |
+| `utilities/verification/` | course `schema.py` + `validate.py` (verbatim from the A2 release), `trace_audit.py` (ours) |
+| `tests/` | exhaustive fail-closed gate test, checker and manifest-tamper tests, bit-identical replay test |
+| `experiments/` | receipts, audits, compute records, decision traces for `smoke` and `cpu` |
+| `docs/` | data-access confirmation, scale-up note (none requested) |
+
+## Graduate-track requirements
+
+- Two independent checkers: `src/checkers.py` (C1 per-sensor integrity, C2 physics relations).
+- Invariant: no `act` without an executed PASS on every tier obligation. Enforced in `src/gate.py`,
+  tested in `tests/test_gate.py`, re-checked from the trace by `utilities/verification/trace_audit.py`.
+- Failure injection: `src/inject.py` (dropout, stuck, offset, gain, time shift, spikes, adversarial bias),
+  plus fabricated-claim injection in `src/pipeline.py`.
+- Repair: drop-one-sensor models in `src/pipeline.py`.
+- Reproducibility appendix: in the final report.
+
+Data: Helwig, Pignanelli & Schütze, *Condition monitoring of hydraulic systems* [Dataset], UCI, 2015,
+https://doi.org/10.24432/C5CW21 (CC BY 4.0).
