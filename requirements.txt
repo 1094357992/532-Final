@@ -1,0 +1,8 @@
+# Pinned versions used for all measured results (Python 3.13.18, CPU only).
+# Hashed lockfile with all transitive pins: requirements.lock (pip-compile --generate-hashes).
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.0.5
+PyYAML==6.0.3
+pytest==9.1.1

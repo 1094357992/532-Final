@@ -1,0 +1,17 @@
+{
+ "api_cost_usd": 0.0,
+ "budget": {
+  "peak_rss_mib": 4096,
+  "wall_seconds": 300
+ },
+ "cpu_count": 2,
+ "device": "cpu",
+ "gpu_hours": 0.0,
+ "peak_rss_mib": 657.1,
+ "peak_rss_note": "main process; workers measured separately",
+ "run_id": "smoke",
+ "threads_per_worker": 1,
+ "wall_seconds": 9.1,
+ "worker_peak_rss_mib": 0.0,
+ "workers": 1
+}

@@ -1,0 +1,14 @@
+data/raw/
+data/download/
+data/cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+docs/proposal/*.aux
+docs/proposal/*.log
+docs/proposal/*.fls
+docs/proposal/*.fdb_latexmk
+docs/proposal/*.out
+experiments/_determinism/
+dist/
+.venv/

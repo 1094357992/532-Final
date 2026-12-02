@@ -1,0 +1,3371 @@
+{
+ "artifacts": {
+  "trace": {
+   "path": "experiments/smoke/trace.jsonl.gz",
+   "records": 6580,
+   "sha256": "d698f7bbf2b8d3a7d7b67e44888733e09d6ba8d8c2056f974a16ae61577837c5"
+  }
+ },
+ "checkers": {
+  "logreg/s532": {
+   "B1_sgr": {
+    "accumulator": {
+     "cal_coverage": 0.0,
+     "delta": 0.05,
+     "r_star": 0.05,
+     "risk_bound": 1.0,
+     "theta": Infinity
+    },
+    "cooler": {
+     "cal_coverage": 0.0,
+     "delta": 0.05,
+     "r_star": 0.05,
+     "risk_bound": 1.0,
+     "theta": Infinity
+    },
+    "pump": {
+     "cal_coverage": 0.0,
+     "delta": 0.05,
+     "r_star": 0.05,
+     "risk_bound": 1.0,
+     "theta": Infinity
+    },
+    "valve": {
+     "cal_coverage": 0.0,
+     "delta": 0.05,
+     "r_star": 0.05,
+     "risk_bound": 1.0,
+     "theta": Infinity
+    }
+   },
+   "B3_anomaly": {
+    "alpha": 0.05,
+    "baseline": "B3_anomaly",
+    "n_cal": 89,
+    "shrinkage": 0.007343721794689036
+   },
+   "C1": {
+    "checker": "C1_integrity",
+    "flatline_blind_sensors": [
+     "PS4"
+    ],
+    "sensor_coverage": "17/17",
+    "tests": [
+     "non_finite",
+     "range",
+     "flatline",
+     "jump"
+    ]
+   },
+   "C2": {
+    "checker": "C2_physics",
+    "coherence_band": [
+     -0.906973,
+     0.171951
+    ],
+    "equations": {
+     "flow_FS2": {
+      "bound": 0.090568,
+      "r2": 0.99699
+     },
+     "power_balance": {
+      "bound": 29.585141,
+      "r2": 0.99324
+     },
+     "pressure_PS1": {
+      "bound": 1.545652,
+      "r2": 0.99328
+     },
+     "pressure_PS2": {
+      "bound": 1.669198,
+      "r2": 0.99328
+     },
+     "pressure_PS5": {
+      "bound": 0.009861,
+      "r2": 0.99999
+     },
+     "pressure_PS6": {
+      "bound": 0.009398,
+      "r2": 0.99999
+     },
+     "thermal_TS1": {
+      "bound": 0.246951,
+      "r2": 0.99997
+     },
+     "thermal_TS2": {
+      "bound": 0.831045,
+      "r2": 0.99946
+     },
+     "thermal_TS3": {
+      "bound": 0.330278,
+      "r2": 0.99994
+     },
+     "thermal_TS4": {
+      "bound": 0.693454,
+      "r2": 0.99963
+     }
+    },
+    "exclude_virtual": true,
+    "sensor_coverage": "11/17",
+    "uncovered_sensors": [
+     "CE",
+     "CP",
+     "PS3",
+     "PS4",
+     "SE",
+     "VS1"
+    ]
+   },
+   "C2_virtual_comparison": {
+    "checker": "C2_physics",
+    "coherence_band": [
+     -0.906973,
+     0.171951
+    ],
+    "equations": {
+     "cooling_eff": {
+      "bound": 5.873301,
+      "r2": 0.99295
+     },
+     "cooling_pow": {
+      "bound": 0.016656,
+      "r2": 0.99985
+     },
+     "efficiency": {
+      "bound": 1.111635,
+      "r2": 0.99912
+     },
+     "flow_FS2": {
+      "bound": 0.090568,
+      "r2": 0.99699
+     },
+     "power_balance": {
+      "bound": 29.585141,
+      "r2": 0.99324
+     },
+     "pressure_PS1": {
+      "bound": 1.545652,
+      "r2": 0.99328
+     },
+     "pressure_PS2": {
+      "bound": 1.669198,
+      "r2": 0.99328
+     },
+     "pressure_PS5": {
+      "bound": 0.009861,
+      "r2": 0.99999
+     },
+     "pressure_PS6": {
+      "bound": 0.009398,
+      "r2": 0.99999
+     },
+     "thermal_TS1": {
+      "bound": 0.246951,
+      "r2": 0.99997
+     },
+     "thermal_TS2": {
+      "bound": 0.831045,
+      "r2": 0.99946
+     },
+     "thermal_TS3": {
+      "bound": 0.330278,
+      "r2": 0.99994
+     },
+     "thermal_TS4": {
+      "bound": 0.693454,
+      "r2": 0.99963
+     }
+    },
+    "exclude_virtual": false,
+    "sensor_coverage": "14/17",
+    "uncovered_sensors": [
+     "PS3",
+     "PS4",
+     "VS1"
+    ]
+   }
+  }
+ },
+ "claim_injection": {
+  "admitted": 0,
+  "cases": 7,
+  "per_case_admitted": {
+   "A3_not_implemented": false,
+   "checker_error": false,
+   "interpolated_grade": false,
+   "missing_provenance": false,
+   "no_obligation_results": false,
+   "unknown_component": false,
+   "unknown_type_RUL": false
+  }
+ },
+ "code_sha256": "70073c778f32d9d7d8adf116d81997e38215959a53588d8d6a70c563910b7f47",
+ "command": "run",
+ "config": {
+  "path": "config/smoke.yaml",
+  "sha256": "06d2594f4587d211db506c98323b4232a18495675b4c33c8bc09527f253fedd1"
+ },
+ "data": {
+  "dataset": "UCI-447 Condition monitoring of hydraulic systems (Helwig et al. 2015)",
+  "manifest_sha256": "15e6aebc2ba27e786bc03f77749122d7389414e3f89b6f4586f3b019015bfe69",
+  "n_cycles_loaded": 735,
+  "partitions": {
+   "logreg/s532": {
+    "cal": 89,
+    "shift_unstable": 35,
+    "test": 115,
+    "train": 279
+   }
+  },
+  "subset_size": 735
+ },
+ "environment": {
+  "device": "cpu",
+  "network_after_setup": false,
+  "numpy": "2.5.3",
+  "python": "3.13.18",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+ },
+ "failure_injection": {
+  "adversarial": {},
+  "modes": [
+   "dropout",
+   "stuck",
+   "offset",
+   "drift"
+  ],
+  "pairs": [
+   [
+    "offset",
+    "PS1",
+    "stuck",
+    "TS1"
+   ]
+  ],
+  "sensors": [
+   "PS1",
+   "TS1",
+   "FS1"
+  ]
+ },
+ "interfaces": {
+  "logreg/s532": {
+   "A1": {
+    "artifact_id": "features/seg6-stats-v1/e259dea20164",
+    "bounded_conditions": [
+     "UCI-447 rig, 60 s cycles",
+     "train-split reference statistics",
+     "4 feature(s) constant in train are excluded from dead-dim test"
+    ],
+    "checker": {
+     "erank_floor": 17.0,
+     "passed": true
+    },
+    "collapse_diagnostics": {
+     "constant_in_reference": 4,
+     "dead_dims": 0,
+     "dim": 170,
+     "erank": 23.557901,
+     "std_max": 0.127038,
+     "std_median": 0.077621,
+     "std_min": 0.0
+    },
+    "dim": 170,
+    "disposition": "act",
+    "feature_names_sha256": "e259dea201646fb01850e4391536ac3642eb3d564f2f757aab995ae17dc04686",
+    "interface": "A1.RepresentationEvidence",
+    "n": 279,
+    "nan_fraction": 0.0,
+    "provenance": {
+     "data_manifest_sha256": "15e6aebc2ba27e786bc03f77749122d7389414e3f89b6f4586f3b019015bfe69",
+     "seed": 532,
+     "split": "train"
+    },
+    "representation_config": {
+     "diagnostic_normalization": "train z-score, then row l2 (A1 convention)",
+     "segments": 6,
+     "spec": "seg6-stats-v1",
+     "stats": [
+      "seg_mean x6",
+      "std",
+      "min",
+      "max",
+      "slope"
+     ]
+    },
+    "segments": 6,
+    "sensors": [
+     "PS1",
+     "PS2",
+     "PS3",
+     "PS4",
+     "PS5",
+     "PS6",
+     "EPS1",
+     "FS1",
+     "FS2",
+     "TS1",
+     "TS2",
+     "TS3",
+     "TS4",
+     "VS1",
+     "CE",
+     "CP",
+     "SE"
+    ],
+    "spec_version": "seg6-stats-v1",
+    "supported_claim": "frozen 170-d per-cycle statistics retain multi-dimensional structure on train cycles"
+   },
+   "A2": {
+    "accumulator": {
+     "cal_coverage": 0.9775280898876404,
+     "ece": 0.5744168618282536,
+     "ece_bins": 15,
+     "interface": "A2.CalibratedEvidence",
+     "mean_set_size": 3.9775280898876404,
+     "nll": 6.048334382673829,
+     "qhat": 0.9999995097775752
+    },
+    "cooler": {
+     "cal_coverage": 0.9775280898876404,
+     "ece": 0.002049001582725807,
+     "ece_bins": 15,
+     "interface": "A2.CalibratedEvidence",
+     "mean_set_size": 0.9775280898876404,
+     "nll": 0.0020518101510034474,
+     "qhat": 0.004344286720669666
+    },
+    "pump": {
+     "cal_coverage": 0.9775280898876404,
+     "ece": 0.12052935015222738,
+     "ece_bins": 15,
+     "interface": "A2.CalibratedEvidence",
+     "mean_set_size": 0.9775280898876404,
+     "nll": 0.1760296856467804,
+     "qhat": 0.4070791823963805
+    },
+    "valve": {
+     "cal_coverage": 0.9775280898876404,
+     "ece": 0.10401140471191436,
+     "ece_bins": 15,
+     "interface": "A2.CalibratedEvidence",
+     "mean_set_size": 0.9887640449438202,
+     "nll": 0.13032278573027073,
+     "qhat": 0.441656111409104
+    }
+   },
+   "A3": {
+    "A3-cooler-CE": {
+     "cause": "cooler",
+     "claim_id": "A3-cooler-CE",
+     "effect": "CE",
+     "falsifier": "sign disagreement in >10% of strata (other components held fixed)",
+     "mechanism": "reduced cooler efficiency lowers measured cooling efficiency",
+     "scope": "UCI-447 test rig, stable cycles, fixed 60 s load profile",
+     "sign": 1,
+     "status": "SUPPORTED",
+     "strata": 30,
+     "support": 1.0
+    },
+    "A3-pump-FS1": {
+     "cause": "pump",
+     "claim_id": "A3-pump-FS1",
+     "effect": "FS1",
+     "falsifier": "sign disagreement in >10% of strata (other components held fixed)",
+     "mechanism": "internal leakage returns flow to tank, reducing delivered volume flow",
+     "scope": "UCI-447 test rig, stable cycles, fixed 60 s load profile",
+     "sign": -1,
+     "status": "SUPPORTED",
+     "strata": 30,
+     "support": 1.0
+    },
+    "A3-valve-FS1early": {
+     "cause": "valve",
+     "claim_id": "A3-valve-FS1early",
+     "effect": "FS1_early",
+     "falsifier": "sign disagreement in >10% of strata (other components held fixed)",
+     "mechanism": "switching lag delays flow onset in the first 10 s of the cycle",
+     "scope": "UCI-447 test rig, stable cycles, fixed 60 s load profile",
+     "sign": 1,
+     "status": "SUPPORTED",
+     "strata": 22,
+     "support": 0.9545
+    }
+   }
+  }
+ },
+ "invariant": {
+  "checked_records": 6580,
+  "name": "no_unverified_admission",
+  "violations": 0
+ },
+ "policy": {
+  "alpha": 0.05,
+  "fail_closed": true,
+  "obligations": {
+   "critical": [
+    "O1_integrity",
+    "O2_physics",
+    "O3_confidence",
+    "O4_causal_signature",
+    "O5_conformal_singleton"
+   ],
+   "high": [
+    "O1_integrity",
+    "O2_physics",
+    "O3_confidence",
+    "O5_conformal_singleton"
+   ],
+   "medium": [
+    "O1_integrity",
+    "O3_confidence"
+   ]
+  },
+  "routes": [
+   "act",
+   "repair",
+   "request_evidence",
+   "hand_off",
+   "defer"
+  ],
+  "tau": {
+   "critical": 0.95,
+   "high": 0.9,
+   "medium": 0.8
+  },
+  "tiers": {
+   "accumulator=100": "medium",
+   "accumulator=115": "medium",
+   "accumulator=130": "high",
+   "accumulator=90": "critical",
+   "cooler=100": "high",
+   "cooler=20": "medium",
+   "cooler=3": "critical",
+   "pump=0": "high",
+   "pump=1": "medium",
+   "pump=2": "critical",
+   "valve=100": "high",
+   "valve=73": "critical",
+   "valve=80": "medium",
+   "valve=90": "medium"
+  },
+  "tuning": {
+   "candidates": {
+    "c2_medium": [
+     false,
+     true
+    ],
+    "repair_guard": [
+     false,
+     true
+    ]
+   },
+   "families": [
+    "offset",
+    "spike"
+   ],
+   "per_job": {
+    "logreg/s532": {
+     "candidates": {
+      "cand_c2m0_guard0": {
+       "clean_UD": 0.17978,
+       "eligible": true,
+       "tuning_fault_FA": 0.03558
+      },
+      "cand_c2m0_guard1": {
+       "clean_UD": 0.17978,
+       "eligible": true,
+       "tuning_fault_FA": 0.03558
+      },
+      "cand_c2m1_guard0": {
+       "clean_UD": 0.17978,
+       "eligible": true,
+       "tuning_fault_FA": 0.03558
+      },
+      "cand_c2m1_guard1": {
+       "clean_UD": 0.17978,
+       "eligible": true,
+       "tuning_fault_FA": 0.03558
+      }
+     },
+     "families": [
+      "offset",
+      "spike"
+     ],
+     "partition": "calibration",
+     "selected": "cand_c2m0_guard0",
+     "ud_reference_B2": 0.17978,
+     "ud_tolerance": 0.02
+    }
+   },
+   "protocol": "choose C2 medium-tier veto and repair guard on calibration blocks with injected tuning families only; all other fault families held out",
+   "ud_tolerance": 0.02
+  }
+ },
+ "results": {
+  "logreg/s532": {
+   "clean": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 22.83457,
+     "A1_passed": 1.0,
+     "ANOM_any": 0.18261,
+     "C1_any": 0.0,
+     "C2_any": 0.0,
+     "C2_false_flag_by_condition": {
+      "accumulator=100": 0.0,
+      "accumulator=115": 0.0,
+      "accumulator=130": 0.0,
+      "accumulator=90": 0.0,
+      "cooler=100": 0.0,
+      "cooler=20": 0.0,
+      "cooler=3": 0.0,
+      "pump=0": 0.0,
+      "pump=1": 0.0,
+      "pump=2": 0.0,
+      "valve=100": 0.0,
+      "valve=73": 0.0,
+      "valve=80": 0.0,
+      "valve=90": 0.0
+     },
+     "C2_virtual_any": 0.0,
+     "either": 0.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.07619,
+      "false_admission_rate": 0.15435,
+      "n": 460,
+      "selective_risk": 0.15435,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.69348,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "selective_risk": 0.05956,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.19348
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.84565
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.41935,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.5,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "B3_anomaly": {
+      "coverage": 0.52174,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.02391,
+      "n": 460,
+      "selective_risk": 0.04583,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.34783
+     },
+     "G_C2_virtual": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "G_full": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.41935,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.5,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "G_no_A3": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "G_no_C1": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "G_no_C2": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.6413,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "selective_risk": 0.05763,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.2413
+     }
+    }
+   },
+   "drift:FS1": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 15.65981,
+     "A1_passed": 1.0,
+     "ANOM_any": 0.98261,
+     "C1_any": 0.43478,
+     "C2_any": 0.92174,
+     "C2_virtual_any": 0.95652,
+     "either": 0.92174
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.58095,
+      "false_admission_rate": 0.43043,
+      "n": 460,
+      "selective_risk": 0.43043,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.88043,
+      "critical_missed_admitted": 0.54286,
+      "false_admission_rate": 0.38696,
+      "n": 460,
+      "selective_risk": 0.43951,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.07609
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.56957
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.47059,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.68182,
+       "pump=2": 0.66667,
+       "valve=100": 0.48485,
+       "valve=73": 0.75,
+       "valve=80": 0.89286,
+       "valve=90": 0.0
+      },
+      "coverage": 0.73478,
+      "critical_missed_admitted": 0.46667,
+      "false_admission_rate": 0.30652,
+      "n": 460,
+      "selective_risk": 0.41716,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.1413
+     },
+     "B3_anomaly": {
+      "coverage": 0.0087,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.56087
+     },
+     "G_C2_virtual": {
+      "coverage": 0.22391,
+      "critical_missed_admitted": 0.05714,
+      "false_admission_rate": 0.06739,
+      "n": 460,
+      "selective_risk": 0.30097,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.41304
+     },
+     "G_full": {
+      "coverage": 0.2413,
+      "critical_missed_admitted": 0.05714,
+      "false_admission_rate": 0.06739,
+      "n": 460,
+      "selective_risk": 0.27928,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.39565
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.17647,
+       "accumulator=115": 0.25806,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.21429,
+       "valve=80": 0.60714,
+       "valve=90": 0.0
+      },
+      "coverage": 0.45652,
+      "critical_missed_admitted": 0.08571,
+      "false_admission_rate": 0.09565,
+      "n": 460,
+      "repair_attempts": 200,
+      "repair_success_rate": 0.43,
+      "selective_risk": 0.20952,
+      "task_accuracy": 0.73043,
+      "unnecessary_rejection_rate": 0.36957
+     },
+     "G_no_A3": {
+      "coverage": 0.2413,
+      "critical_missed_admitted": 0.05714,
+      "false_admission_rate": 0.06739,
+      "n": 460,
+      "selective_risk": 0.27928,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.39565
+     },
+     "G_no_C1": {
+      "coverage": 0.39783,
+      "critical_missed_admitted": 0.2,
+      "false_admission_rate": 0.15435,
+      "n": 460,
+      "selective_risk": 0.38798,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.32609
+     },
+     "G_no_C2": {
+      "coverage": 0.36957,
+      "critical_missed_admitted": 0.11429,
+      "false_admission_rate": 0.1087,
+      "n": 460,
+      "selective_risk": 0.29412,
+      "task_accuracy": 0.56957,
+      "unnecessary_rejection_rate": 0.3087
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.45652,
+      "critical_missed_admitted": 0.08571,
+      "false_admission_rate": 0.09565,
+      "n": 460,
+      "repair_attempts": 200,
+      "repair_success_rate": 0.43,
+      "selective_risk": 0.20952,
+      "task_accuracy": 0.73043,
+      "unnecessary_rejection_rate": 0.36957
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.45652,
+      "critical_missed_admitted": 0.08571,
+      "false_admission_rate": 0.09565,
+      "n": 460,
+      "repair_attempts": 200,
+      "repair_success_rate": 0.43,
+      "selective_risk": 0.20952,
+      "task_accuracy": 0.73043,
+      "unnecessary_rejection_rate": 0.36957
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.26957,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 200,
+      "repair_success_rate": 0.43,
+      "selective_risk": 0.12903,
+      "task_accuracy": 0.73043,
+      "unnecessary_rejection_rate": 0.49565
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.26957,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 200,
+      "repair_success_rate": 0.43,
+      "selective_risk": 0.12903,
+      "task_accuracy": 0.73043,
+      "unnecessary_rejection_rate": 0.49565
+     }
+    }
+   },
+   "drift:PS1": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 15.0194,
+     "A1_passed": 1.0,
+     "ANOM_any": 0.98261,
+     "C1_any": 0.65217,
+     "C2_any": 0.91304,
+     "C2_virtual_any": 0.91304,
+     "either": 0.91304
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.57143,
+      "false_admission_rate": 0.49783,
+      "n": 460,
+      "selective_risk": 0.49783,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.81739,
+      "critical_missed_admitted": 0.50476,
+      "false_admission_rate": 0.37174,
+      "n": 460,
+      "selective_risk": 0.45479,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.05652
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.50217
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.64,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.81818,
+       "pump=2": 0.90476,
+       "valve=100": 0.60606,
+       "valve=73": 0.53571,
+       "valve=80": 0.0,
+       "valve=90": 0.73077
+      },
+      "coverage": 0.73913,
+      "critical_missed_admitted": 0.50476,
+      "false_admission_rate": 0.3,
+      "n": 460,
+      "selective_risk": 0.40588,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.06304
+     },
+     "B3_anomaly": {
+      "coverage": 0.0087,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.49348
+     },
+     "G_C2_virtual": {
+      "coverage": 0.14348,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.04348,
+      "n": 460,
+      "selective_risk": 0.30303,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.40217
+     },
+     "G_full": {
+      "coverage": 0.14348,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.04348,
+      "n": 460,
+      "selective_risk": 0.30303,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.40217
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.28,
+       "accumulator=90": 0.5,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.31818,
+       "pump=2": 0.2381,
+       "valve=100": 0.0303,
+       "valve=73": 0.03571,
+       "valve=80": 0.0,
+       "valve=90": 0.03846
+      },
+      "coverage": 0.61087,
+      "critical_missed_admitted": 0.14286,
+      "false_admission_rate": 0.09348,
+      "n": 460,
+      "repair_attempts": 358,
+      "repair_success_rate": 0.53631,
+      "selective_risk": 0.15302,
+      "task_accuracy": 0.75435,
+      "unnecessary_rejection_rate": 0.23696
+     },
+     "G_no_A3": {
+      "coverage": 0.14348,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.04348,
+      "n": 460,
+      "selective_risk": 0.30303,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.40217
+     },
+     "G_no_C1": {
+      "coverage": 0.44565,
+      "critical_missed_admitted": 0.2381,
+      "false_admission_rate": 0.2,
+      "n": 460,
+      "selective_risk": 0.44878,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.25652
+     },
+     "G_no_C2": {
+      "coverage": 0.21522,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.07609,
+      "n": 460,
+      "selective_risk": 0.35354,
+      "task_accuracy": 0.50217,
+      "unnecessary_rejection_rate": 0.36304
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.61087,
+      "critical_missed_admitted": 0.14286,
+      "false_admission_rate": 0.09348,
+      "n": 460,
+      "repair_attempts": 358,
+      "repair_success_rate": 0.53631,
+      "selective_risk": 0.15302,
+      "task_accuracy": 0.75435,
+      "unnecessary_rejection_rate": 0.23696
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.55217,
+      "critical_missed_admitted": 0.14286,
+      "false_admission_rate": 0.07826,
+      "n": 460,
+      "repair_attempts": 300,
+      "repair_success_rate": 0.57333,
+      "selective_risk": 0.14173,
+      "task_accuracy": 0.72174,
+      "unnecessary_rejection_rate": 0.24783
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.6,
+      "critical_missed_admitted": 0.12381,
+      "false_admission_rate": 0.06957,
+      "n": 460,
+      "repair_attempts": 416,
+      "repair_success_rate": 0.53125,
+      "selective_risk": 0.11594,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.26522
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.46304,
+      "critical_missed_admitted": 0.05714,
+      "false_admission_rate": 0.03913,
+      "n": 460,
+      "repair_attempts": 300,
+      "repair_success_rate": 0.57333,
+      "selective_risk": 0.08451,
+      "task_accuracy": 0.72174,
+      "unnecessary_rejection_rate": 0.29783
+     }
+    }
+   },
+   "drift:TS1": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 22.19895,
+     "A1_passed": 1.0,
+     "ANOM_any": 0.97391,
+     "C1_any": 0.46087,
+     "C2_any": 0.98261,
+     "C2_virtual_any": 0.98261,
+     "either": 0.98261
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.15238,
+      "false_admission_rate": 0.20435,
+      "n": 460,
+      "selective_risk": 0.20435,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.70217,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.06739,
+      "n": 460,
+      "selective_risk": 0.09598,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.16087
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.79565
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.03226,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.07143,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.58261,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.01087,
+      "n": 460,
+      "selective_risk": 0.01866,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.22391
+     },
+     "B3_anomaly": {
+      "coverage": 0.01522,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.78043
+     },
+     "G_C2_virtual": {
+      "coverage": 0.17391,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.00435,
+      "n": 460,
+      "selective_risk": 0.025,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.62609
+     },
+     "G_full": {
+      "coverage": 0.17391,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.00435,
+      "n": 460,
+      "selective_risk": 0.025,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.62609
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.41935,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.58261,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 334,
+      "repair_success_rate": 0.51796,
+      "selective_risk": 0.06343,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.3
+     },
+     "G_no_A3": {
+      "coverage": 0.17391,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.00435,
+      "n": 460,
+      "selective_risk": 0.025,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.62609
+     },
+     "G_no_C1": {
+      "coverage": 0.2913,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.01087,
+      "n": 460,
+      "selective_risk": 0.03731,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.51522
+     },
+     "G_no_C2": {
+      "coverage": 0.34348,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.00435,
+      "n": 460,
+      "selective_risk": 0.01266,
+      "task_accuracy": 0.79565,
+      "unnecessary_rejection_rate": 0.45652
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.58261,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 334,
+      "repair_success_rate": 0.51796,
+      "selective_risk": 0.06343,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.3
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.43696,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.01087,
+      "n": 460,
+      "repair_attempts": 212,
+      "repair_success_rate": 0.5566,
+      "selective_risk": 0.02488,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.42174
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.56087,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 412,
+      "repair_success_rate": 0.57767,
+      "selective_risk": 0.06202,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.31957
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.27174,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.00652,
+      "n": 460,
+      "repair_attempts": 212,
+      "repair_success_rate": 0.5566,
+      "selective_risk": 0.024,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.58261
+     }
+    }
+   },
+   "dropout:FS1": {
+    "detection": {
+     "A1_dead_dims": 9.0,
+     "A1_erank": 22.19735,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.25714,
+      "false_admission_rate": 0.22391,
+      "n": 460,
+      "selective_risk": 0.22391,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.50652,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.06522,
+      "n": 460,
+      "selective_risk": 0.12876,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.33478
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.45161,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.28571,
+       "valve=80": 0.03571,
+       "valve=90": 0.0
+      },
+      "coverage": 0.47609,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.06087,
+      "n": 460,
+      "selective_risk": 0.12785,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.36087
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.03571,
+       "valve=80": 0.03571,
+       "valve=90": 0.0
+      },
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_no_C1": {
+      "coverage": 0.3,
+      "critical_missed_admitted": 0.10476,
+      "false_admission_rate": 0.06087,
+      "n": 460,
+      "selective_risk": 0.2029,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.53696
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     }
+    }
+   },
+   "dropout:PS1": {
+    "detection": {
+     "A1_dead_dims": 10.0,
+     "A1_erank": 22.5401,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.14286,
+      "false_admission_rate": 0.21739,
+      "n": 460,
+      "selective_risk": 0.21739,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.65652,
+      "critical_missed_admitted": 0.06667,
+      "false_admission_rate": 0.07826,
+      "n": 460,
+      "selective_risk": 0.11921,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.20435
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.78261
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.03922,
+       "accumulator=115": 0.35484,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.09524,
+       "valve=100": 0.09091,
+       "valve=73": 0.0,
+       "valve=80": 0.07143,
+       "valve=90": 0.0
+      },
+      "coverage": 0.60652,
+      "critical_missed_admitted": 0.06667,
+      "false_admission_rate": 0.05652,
+      "n": 460,
+      "selective_risk": 0.09319,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.23261
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.78261
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.78261
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.78261
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.5,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.78261
+     },
+     "G_no_C1": {
+      "coverage": 0.31304,
+      "critical_missed_admitted": 0.06667,
+      "false_admission_rate": 0.05652,
+      "n": 460,
+      "selective_risk": 0.18056,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.52609
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.78261,
+      "unnecessary_rejection_rate": 0.78261
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     }
+    }
+   },
+   "dropout:TS1": {
+    "detection": {
+     "A1_dead_dims": 10.0,
+     "A1_erank": 22.24164,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.07619,
+      "false_admission_rate": 0.16522,
+      "n": 460,
+      "selective_risk": 0.16522,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.67609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03913,
+      "n": 460,
+      "selective_risk": 0.05788,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.19783
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.83478
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.29032,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.62391,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.02609,
+      "n": 460,
+      "selective_risk": 0.04181,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.23696
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.83478
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.83478
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.83478
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.41935,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.83478
+     },
+     "G_no_C1": {
+      "coverage": 0.29348,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.02609,
+      "n": 460,
+      "selective_risk": 0.08889,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.56739
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.83478,
+      "unnecessary_rejection_rate": 0.83478
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     }
+    }
+   },
+   "offset:FS1": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 10.23927,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.74286,
+      "false_admission_rate": 0.52826,
+      "n": 460,
+      "selective_risk": 0.52826,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.9913,
+      "critical_missed_admitted": 0.74286,
+      "false_admission_rate": 0.52609,
+      "n": 460,
+      "selective_risk": 0.5307,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.00652
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.47174
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.58824,
+       "accumulator=115": 0.83871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 1.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 1.0,
+       "pump=2": 1.0,
+       "valve=100": 1.0,
+       "valve=73": 1.0,
+       "valve=80": 1.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.92826,
+      "critical_missed_admitted": 0.74286,
+      "false_admission_rate": 0.47174,
+      "n": 460,
+      "selective_risk": 0.5082,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.01522
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.47174
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.47174
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.47174
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.03571,
+       "valve=80": 0.03571,
+       "valve=90": 0.0
+      },
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.47174
+     },
+     "G_no_C1": {
+      "coverage": 0.38261,
+      "critical_missed_admitted": 0.26667,
+      "false_admission_rate": 0.19348,
+      "n": 460,
+      "selective_risk": 0.50568,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.28261
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.47174,
+      "unnecessary_rejection_rate": 0.47174
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     }
+    }
+   },
+   "offset:PS1": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 9.33938,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.66667,
+      "false_admission_rate": 0.56087,
+      "n": 460,
+      "selective_risk": 0.56087,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.88913,
+      "critical_missed_admitted": 0.66667,
+      "false_admission_rate": 0.47174,
+      "n": 460,
+      "selective_risk": 0.53056,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.02174
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.43913
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.19355,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 1.0,
+       "pump=2": 1.0,
+       "valve=100": 1.0,
+       "valve=73": 1.0,
+       "valve=80": 0.0,
+       "valve=90": 1.0
+      },
+      "coverage": 0.70652,
+      "critical_missed_admitted": 0.66667,
+      "false_admission_rate": 0.34348,
+      "n": 460,
+      "selective_risk": 0.48615,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.07609
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.43913
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.43913
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.43913
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.5,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.43913
+     },
+     "G_no_C1": {
+      "coverage": 0.39565,
+      "critical_missed_admitted": 0.26667,
+      "false_admission_rate": 0.20217,
+      "n": 460,
+      "selective_risk": 0.51099,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.24565
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.43913,
+      "unnecessary_rejection_rate": 0.43913
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.51739,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 388,
+      "repair_success_rate": 0.57216,
+      "selective_risk": 0.06723,
+      "task_accuracy": 0.77391,
+      "unnecessary_rejection_rate": 0.2913
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.51739,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 388,
+      "repair_success_rate": 0.57216,
+      "selective_risk": 0.06723,
+      "task_accuracy": 0.77391,
+      "unnecessary_rejection_rate": 0.2913
+     }
+    }
+   },
+   "offset:TS1": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 18.96889,
+     "A1_passed": 1.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.21905,
+      "false_admission_rate": 0.22391,
+      "n": 460,
+      "selective_risk": 0.22391,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.68478,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.11304,
+      "n": 460,
+      "selective_risk": 0.16508,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.20435
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.21569,
+       "accumulator=115": 0.03226,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.09524,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.54348,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "selective_risk": 0.064,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.26739
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.41935,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "G_no_C1": {
+      "coverage": 0.26957,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "selective_risk": 0.12903,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.5413
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.77609,
+      "unnecessary_rejection_rate": 0.77609
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     }
+    }
+   },
+   "shift_unstable": {
+    "detection": {
+     "A1_dead_dims": 0.0,
+     "A1_erank": 12.64593,
+     "A1_passed": 1.0,
+     "ANOM_any": 0.74286,
+     "C1_any": 0.17143,
+     "C2_any": 0.17143,
+     "C2_virtual_any": 0.17143,
+     "either": 0.17143
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.84,
+      "false_admission_rate": 0.37857,
+      "n": 140,
+      "selective_risk": 0.37857,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.76429,
+      "critical_missed_admitted": 0.8,
+      "false_admission_rate": 0.29286,
+      "n": 140,
+      "selective_risk": 0.38318,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.15
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 140,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.62143
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.0,
+       "accumulator=90": 0.90909,
+       "cooler=100": 0.12,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "valve=100": 0.51429
+      },
+      "coverage": 0.62857,
+      "critical_missed_admitted": 0.8,
+      "false_admission_rate": 0.29286,
+      "n": 140,
+      "selective_risk": 0.46591,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.28571
+     },
+     "B3_anomaly": {
+      "coverage": 0.12857,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 140,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.49286
+     },
+     "G_C2_virtual": {
+      "coverage": 0.5,
+      "critical_missed_admitted": 0.6,
+      "false_admission_rate": 0.20714,
+      "n": 140,
+      "selective_risk": 0.41429,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     },
+     "G_full": {
+      "coverage": 0.5,
+      "critical_missed_admitted": 0.6,
+      "false_admission_rate": 0.20714,
+      "n": 140,
+      "selective_risk": 0.41429,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.0,
+       "accumulator=90": 0.90909,
+       "cooler=100": 0.12,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "valve=100": 0.57143
+      },
+      "coverage": 0.6,
+      "critical_missed_admitted": 0.8,
+      "false_admission_rate": 0.30714,
+      "n": 140,
+      "repair_attempts": 24,
+      "repair_success_rate": 0.0,
+      "selective_risk": 0.5119,
+      "task_accuracy": 0.60714,
+      "unnecessary_rejection_rate": 0.31429
+     },
+     "G_no_A3": {
+      "coverage": 0.5,
+      "critical_missed_admitted": 0.6,
+      "false_admission_rate": 0.20714,
+      "n": 140,
+      "selective_risk": 0.41429,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     },
+     "G_no_C1": {
+      "coverage": 0.58571,
+      "critical_missed_admitted": 0.8,
+      "false_admission_rate": 0.29286,
+      "n": 140,
+      "selective_risk": 0.5,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     },
+     "G_no_C2": {
+      "coverage": 0.5,
+      "critical_missed_admitted": 0.6,
+      "false_admission_rate": 0.20714,
+      "n": 140,
+      "selective_risk": 0.41429,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.6,
+      "critical_missed_admitted": 0.8,
+      "false_admission_rate": 0.30714,
+      "n": 140,
+      "repair_attempts": 24,
+      "repair_success_rate": 0.0,
+      "selective_risk": 0.5119,
+      "task_accuracy": 0.60714,
+      "unnecessary_rejection_rate": 0.31429
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.51429,
+      "critical_missed_admitted": 0.64,
+      "false_admission_rate": 0.22143,
+      "n": 140,
+      "repair_attempts": 4,
+      "repair_success_rate": 0.0,
+      "selective_risk": 0.43056,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.5,
+      "critical_missed_admitted": 0.6,
+      "false_admission_rate": 0.20714,
+      "n": 140,
+      "repair_attempts": 24,
+      "repair_success_rate": 0.0,
+      "selective_risk": 0.41429,
+      "task_accuracy": 0.60714,
+      "unnecessary_rejection_rate": 0.31429
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.5,
+      "critical_missed_admitted": 0.6,
+      "false_admission_rate": 0.20714,
+      "n": 140,
+      "repair_attempts": 4,
+      "repair_success_rate": 0.0,
+      "selective_risk": 0.41429,
+      "task_accuracy": 0.62143,
+      "unnecessary_rejection_rate": 0.32857
+     }
+    }
+   },
+   "stuck:FS1": {
+    "detection": {
+     "A1_dead_dims": 2.0,
+     "A1_erank": 6.35489,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 0.93913,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.34286,
+      "false_admission_rate": 0.54565,
+      "n": 460,
+      "selective_risk": 0.54565,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.98478,
+      "critical_missed_admitted": 0.33333,
+      "false_admission_rate": 0.53261,
+      "n": 460,
+      "selective_risk": 0.54084,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.00217
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.45435
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.0,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 1.0,
+       "pump=1": 1.0,
+       "pump=2": 0.0,
+       "valve=100": 1.0,
+       "valve=73": 1.0,
+       "valve=80": 1.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.74348,
+      "critical_missed_admitted": 0.26667,
+      "false_admission_rate": 0.35217,
+      "n": 460,
+      "selective_risk": 0.47368,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.06304
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.45435
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.45435
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.45435
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.03571,
+       "valve=80": 0.03571,
+       "valve=90": 0.0
+      },
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.45435
+     },
+     "G_no_C1": {
+      "coverage": 0.38261,
+      "critical_missed_admitted": 0.26667,
+      "false_admission_rate": 0.19348,
+      "n": 460,
+      "selective_risk": 0.50568,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.26522
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.45435,
+      "unnecessary_rejection_rate": 0.45435
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.52826,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.0413,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.48696,
+      "selective_risk": 0.07819,
+      "task_accuracy": 0.8413,
+      "unnecessary_rejection_rate": 0.35435
+     }
+    }
+   },
+   "stuck:PS1": {
+    "detection": {
+     "A1_dead_dims": 2.0,
+     "A1_erank": 5.03238,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.34286,
+      "false_admission_rate": 0.64783,
+      "n": 460,
+      "selective_risk": 0.64783,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.87391,
+      "critical_missed_admitted": 0.34286,
+      "false_admission_rate": 0.54783,
+      "n": 460,
+      "selective_risk": 0.62687,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.02609
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 1.0,
+       "accumulator=115": 1.0,
+       "accumulator=130": 0.0,
+       "accumulator=90": 1.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 1.0,
+       "pump=1": 1.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 1.0,
+       "valve=80": 1.0,
+       "valve=90": 1.0
+      },
+      "coverage": 0.8087,
+      "critical_missed_admitted": 0.34286,
+      "false_admission_rate": 0.53261,
+      "n": 460,
+      "selective_risk": 0.6586,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.07609
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.01961,
+       "accumulator=115": 0.3871,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.5,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "G_no_C1": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.35217,
+      "unnecessary_rejection_rate": 0.35217
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.1087,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.00217,
+      "n": 460,
+      "repair_attempts": 80,
+      "repair_success_rate": 0.6125,
+      "selective_risk": 0.02,
+      "task_accuracy": 0.4087,
+      "unnecessary_rejection_rate": 0.30217
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.61522,
+      "critical_missed_admitted": 0.0381,
+      "false_admission_rate": 0.03696,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.57826,
+      "selective_risk": 0.06007,
+      "task_accuracy": 0.84783,
+      "unnecessary_rejection_rate": 0.26957
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.1087,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.00217,
+      "n": 460,
+      "repair_attempts": 80,
+      "repair_success_rate": 0.6125,
+      "selective_risk": 0.02,
+      "task_accuracy": 0.4087,
+      "unnecessary_rejection_rate": 0.30217
+     }
+    }
+   },
+   "stuck:TS1": {
+    "detection": {
+     "A1_dead_dims": 2.0,
+     "A1_erank": 18.62949,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 0.07826,
+     "C2_virtual_any": 0.07826,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.44762,
+      "false_admission_rate": 0.23913,
+      "n": 460,
+      "selective_risk": 0.23913,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.68043,
+      "critical_missed_admitted": 0.22857,
+      "false_admission_rate": 0.14783,
+      "n": 460,
+      "selective_risk": 0.21725,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.22826
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.76087
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.09804,
+       "accumulator=115": 0.87097,
+       "accumulator=130": 0.44,
+       "accumulator=90": 1.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.01961,
+       "pump=1": 0.0,
+       "pump=2": 0.35714,
+       "valve=100": 0.0,
+       "valve=73": 0.03571,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.67174,
+      "critical_missed_admitted": 0.22857,
+      "false_admission_rate": 0.14783,
+      "n": 460,
+      "selective_risk": 0.22006,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.23696
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.76087
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.76087
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.76087
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.41935,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.375,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.76087
+     },
+     "G_no_C1": {
+      "coverage": 0.65,
+      "critical_missed_admitted": 0.22857,
+      "false_admission_rate": 0.14783,
+      "n": 460,
+      "selective_risk": 0.22742,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.2587
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.76087,
+      "unnecessary_rejection_rate": 0.76087
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.61957,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 456,
+      "repair_success_rate": 0.58991,
+      "selective_risk": 0.05614,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.26087
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.62609,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 460,
+      "repair_success_rate": 0.5913,
+      "selective_risk": 0.05556,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.61957,
+      "critical_missed_admitted": 0.02857,
+      "false_admission_rate": 0.03478,
+      "n": 460,
+      "repair_attempts": 456,
+      "repair_success_rate": 0.58991,
+      "selective_risk": 0.05614,
+      "task_accuracy": 0.84565,
+      "unnecessary_rejection_rate": 0.26087
+     }
+    }
+   },
+   "two:offset-PS1+stuck-TS1": {
+    "detection": {
+     "A1_dead_dims": 2.0,
+     "A1_erank": 8.89643,
+     "A1_passed": 0.0,
+     "ANOM_any": 1.0,
+     "C1_any": 1.0,
+     "C2_any": 1.0,
+     "C2_virtual_any": 1.0,
+     "either": 1.0
+    },
+    "variants": {
+     "B0_always_act": {
+      "coverage": 1.0,
+      "critical_missed_admitted": 0.74286,
+      "false_admission_rate": 0.51739,
+      "n": 460,
+      "selective_risk": 0.51739,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.0
+     },
+     "B1_confidence": {
+      "coverage": 0.88696,
+      "critical_missed_admitted": 0.73333,
+      "false_admission_rate": 0.46957,
+      "n": 460,
+      "selective_risk": 0.52941,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.06522
+     },
+     "B1_sgr": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "B2_conformal": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.90323,
+       "accumulator=130": 0.96,
+       "accumulator=90": 0.875,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 1.0,
+       "pump=2": 1.0,
+       "valve=100": 1.0,
+       "valve=73": 1.0,
+       "valve=80": 0.0,
+       "valve=90": 1.0
+      },
+      "coverage": 0.85435,
+      "critical_missed_admitted": 0.73333,
+      "false_admission_rate": 0.45652,
+      "n": 460,
+      "selective_risk": 0.53435,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.08478
+     },
+     "B3_anomaly": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "G_C2_virtual": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "G_full": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "G_full_repair": {
+      "FA_by_condition": {
+       "accumulator=100": 0.0,
+       "accumulator=115": 0.0,
+       "accumulator=130": 0.0,
+       "accumulator=90": 0.0,
+       "cooler=100": 0.0,
+       "cooler=20": 0.0,
+       "cooler=3": 0.0,
+       "pump=0": 0.0,
+       "pump=1": 0.0,
+       "pump=2": 0.0,
+       "valve=100": 0.0,
+       "valve=73": 0.0,
+       "valve=80": 0.0,
+       "valve=90": 0.0
+      },
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "G_no_A3": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "G_no_C1": {
+      "coverage": 0.54565,
+      "critical_missed_admitted": 0.33333,
+      "false_admission_rate": 0.31739,
+      "n": 460,
+      "selective_risk": 0.58167,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.25435
+     },
+     "G_no_C2": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "cand_c2m0_guard0": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "cand_c2m0_guard1": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "cand_c2m1_guard0": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     },
+     "cand_c2m1_guard1": {
+      "coverage": 0.0,
+      "critical_missed_admitted": 0.0,
+      "false_admission_rate": 0.0,
+      "n": 460,
+      "selective_risk": 0.0,
+      "task_accuracy": 0.48261,
+      "unnecessary_rejection_rate": 0.48261
+     }
+    }
+   }
+  }
+ },
+ "run_id": "smoke",
+ "schema": "hydrogate.audit/v1",
+ "status": "PASS",
+ "unwarranted_claims": [
+  "remaining useful life or time-to-failure of any component",
+  "fault diagnosis for components other than cooler, valve, pump, accumulator",
+  "condition grades not present in training (e.g. interpolated severities)",
+  "any claim about plants or rigs other than the UCI-447 test rig",
+  "root-cause attribution among simultaneously degraded components",
+  "claims on cycles whose evidence failed integrity without repair"
+ ],
+ "version": "0.1.0-proposal"
+}

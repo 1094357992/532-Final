@@ -1,7 +1,6 @@
-# 532-Final
 # HydroGate: Evidence-Bounded Maintenance Decisions (ECE 532 final project)
 
-Yilong Peng, graduate track. Repository: https://github.com/1094357992/532
+Yilong Peng, graduate track. Repository: https://github.com/1094357992/532-Final
 
 HydroGate turns 17 multi-rate sensor channels from the UCI #447 hydraulic test rig into typed
 component-condition claims. Each claim carries provenance and a risk tier. A maintenance action is
@@ -15,6 +14,18 @@ evidence, hands off, or defers.
 | O3 calibrated confidence ≥ τ (0.80 / 0.90 / 0.95) | A2 | ✓ | ✓ | ✓ |
 | O4 causal signature matches grade | A3 | | | ✓ |
 | O5 singleton conformal set | A2 | | ✓ | ✓ |
+
+C2 uses only measured channels (relations on the virtual signals CE, CP, SE are excluded as circular;
+the old C2 is still evaluated as `G_C2_virtual` for comparison). Whether C2 also vetoes medium-tier
+claims, and whether repair needs C1 to isolate exactly one sensor (repair guard), is chosen per seed by
+a held-out-family protocol: candidates are compared on calibration blocks with injected offset and spike
+faults only, and every other fault family stays held out (`tuning` in the configs).
+
+Comparisons in every run: B0 always act; B1 fixed confidence; B1_sgr selective guaranteed risk
+(Geifman & El-Yaniv, 2017); B2 confidence + conformal singleton; B3 physics-free anomaly gate
+(Mahalanobis conformal p-value on the A1 features); ablations without C1, C2, or the A3 signature.
+Faults: dropout, stuck, offset, gain, time shift, spikes, slow drift, two simultaneous faults, and a
+checker-aware adversarial bias.
 
 ## Reproduction gate (CPU only, no network)
 
@@ -35,15 +46,20 @@ Each run writes `receipt.json`, `audit.json`, `compute.json` (wall time, peak me
 `trace.jsonl.gz` (every decision) to `experiments/<run_id>/`, and mirrors the latest run to
 `experiments/`. `python -m src run|evaluate ...` is an equivalent spelling.
 
+`python scripts/summarize.py experiments/cpu/audit.json` writes `summary.md` and `summary.json`:
+per fault family, mean false admission, coverage, and unnecessary deferral with bootstrap 95% CIs,
+the tuned configuration per seed, false admission by true component condition, and the C2 false-flag
+rate by true condition on clean cycles.
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `config/` | `smoke.yaml` (fast end-to-end check), `cpu.yaml` (full CPU evaluation) |
 | `data/` | UCI #447 archive (CC BY 4.0, unmodified; see `data/README.md`), `manifest.json` (SHA-256 of archive and files) |
-| `src/` | `data`, `features` (A1), `model` (A2), `causal` (A3), `checkers` (C1, C2), `gate`, `inject`, `pipeline`, `receipt` |
+| `src/` | `data`, `features` (A1), `model` (A2), `causal` (A3), `checkers` (C1, C2), `baselines` (SGR, anomaly), `gate`, `inject`, `pipeline`, `receipt` |
 | `utilities/verification/` | course `schema.py` + `validate.py` (verbatim from the A2 release), `trace_audit.py` (ours) |
-| `tests/` | exhaustive fail-closed gate test, checker and manifest-tamper tests, bit-identical replay test |
+| `tests/` | exhaustive fail-closed gate test, checker, baseline, and manifest-tamper tests, bit-identical replay test |
 | `experiments/` | receipts, audits, compute records, decision traces for `smoke` and `cpu` |
 | `docs/` | data-access confirmation, scale-up note (none requested) |
 
@@ -52,8 +68,8 @@ Each run writes `receipt.json`, `audit.json`, `compute.json` (wall time, peak me
 - Two independent checkers: `src/checkers.py` (C1 per-sensor integrity, C2 physics relations).
 - Invariant: no `act` without an executed PASS on every tier obligation. Enforced in `src/gate.py`,
   tested in `tests/test_gate.py`, re-checked from the trace by `utilities/verification/trace_audit.py`.
-- Failure injection: `src/inject.py` (dropout, stuck, offset, gain, time shift, spikes, adversarial bias),
-  plus fabricated-claim injection in `src/pipeline.py`.
+- Failure injection: `src/inject.py` (dropout, stuck, offset, gain, time shift, spikes, drift),
+  two-sensor faults and the adversarial bias in `src/pipeline.py`, plus fabricated-claim injection.
 - Repair: drop-one-sensor models in `src/pipeline.py`.
 - Reproducibility appendix: in the final report.
 
