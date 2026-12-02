@@ -12,3 +12,4 @@ docs/proposal/*.out
 experiments/_determinism/
 dist/
 .venv/
+.vscode/
