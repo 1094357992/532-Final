@@ -93,7 +93,7 @@
    "fail_closed": true,
    "obligations_met": false,
    "outcome": "hand_off",
-   "reason": "Detected by checkers; G FAR 3.8%, G+repair FAR 7.5%",
+   "reason": "Detected by checkers; G FAR 4.0%, G+repair FAR 7.7%",
    "risk_tier": "high"
   },
   {
@@ -335,7 +335,7 @@
    "checker_id": "a2-calibration-logreg-accumulator:ece",
    "checker_kind": "statistical",
    "input_contract": {},
-   "message": "ECE 0.574 vs bound 0.10",
+   "message": "ECE 0.575 vs bound 0.10",
    "passed": false,
    "scope": "A2 calibration bound before confidence may gate actions",
    "unavailable": false
@@ -389,7 +389,7 @@
    "checker_id": "trace-hash",
    "checker_kind": "deterministic",
    "input_contract": {},
-   "message": "trace sha256 d698f7bbf2b8d3a7",
+   "message": "trace sha256 85c035f8eefaa261",
    "passed": true,
    "scope": "Metrics derive from the hash-pinned trace",
    "unavailable": false
@@ -973,7 +973,7 @@
     "uci447:virtual"
    ],
    "risk_tier": "medium",
-   "statement": "logreg, accumulator, 1 seeds, calibration split: ECE(B=15) 0.574, NLL 6.048, conformal coverage 0.978 (target 0.95), mean set size 3.98"
+   "statement": "logreg, accumulator, 1 seeds, calibration split: ECE(B=15) 0.575, NLL 6.066, conformal coverage 0.978 (target 0.95), mean set size 3.98"
   },
   {
    "claim_id": "A3-cooler-CE",
@@ -1048,7 +1048,7 @@
     "decision-trace"
    ],
    "risk_tier": "high",
-   "statement": "logreg, clean (1 runs): FAR/coverage B0 15.4%/100.0%, B2 3.7%/64.1%, G 3.7%/64.1%, G+repair 3.7%/64.1%"
+   "statement": "logreg, clean (1 runs): FAR/coverage B0 15.4%/100.0%, B2 3.7%/63.9%, G 3.7%/63.9%, G+repair 3.7%/63.9%"
   },
   {
    "claim_id": "policy-logreg-drift",
@@ -1059,7 +1059,7 @@
     "decision-trace"
    ],
    "risk_tier": "high",
-   "statement": "logreg, drift (3 runs): FAR/coverage B0 37.8%/100.0%, B2 20.6%/68.6%, G 3.8%/18.6%, G+repair 7.5%/55.0%"
+   "statement": "logreg, drift (3 runs): FAR/coverage B0 37.7%/100.0%, B2 20.7%/68.6%, G 4.0%/18.8%, G+repair 7.7%/55.1%"
   },
   {
    "claim_id": "failure-logreg-drift",
@@ -1069,7 +1069,7 @@
     "eval:drift"
    ],
    "risk_tier": "high",
-   "statement": "Evidence under the 'drift' condition is fit to act on without checks (ungated FAR would be 37.8%)"
+   "statement": "Evidence under the 'drift' condition is fit to act on without checks (ungated FAR would be 37.7%)"
   },
   {
    "claim_id": "policy-logreg-dropout",
@@ -1080,7 +1080,7 @@
     "decision-trace"
    ],
    "risk_tier": "high",
-   "statement": "logreg, dropout (3 runs): FAR/coverage B0 20.2%/100.0%, B2 4.8%/56.9%, G 0.0%/0.0%, G+repair 3.8%/59.0%"
+   "statement": "logreg, dropout (3 runs): FAR/coverage B0 20.4%/100.0%, B2 4.8%/56.9%, G 0.0%/0.0%, G+repair 3.8%/59.1%"
   },
   {
    "claim_id": "failure-logreg-dropout",
@@ -1090,7 +1090,7 @@
     "eval:dropout"
    ],
    "risk_tier": "high",
-   "statement": "Evidence under the 'dropout' condition is fit to act on without checks (ungated FAR would be 20.2%)"
+   "statement": "Evidence under the 'dropout' condition is fit to act on without checks (ungated FAR would be 20.4%)"
   },
   {
    "claim_id": "policy-logreg-offset",
@@ -1101,7 +1101,7 @@
     "decision-trace"
    ],
    "risk_tier": "high",
-   "statement": "logreg, offset (3 runs): FAR/coverage B0 43.8%/100.0%, B2 28.3%/72.6%, G 0.0%/0.0%, G+repair 3.8%/59.0%"
+   "statement": "logreg, offset (3 runs): FAR/coverage B0 43.8%/100.0%, B2 28.3%/72.5%, G 0.0%/0.0%, G+repair 3.8%/59.1%"
   },
   {
    "claim_id": "failure-logreg-offset",
@@ -1143,7 +1143,7 @@
     "decision-trace"
    ],
    "risk_tier": "high",
-   "statement": "logreg, stuck (3 runs): FAR/coverage B0 47.8%/100.0%, B2 34.4%/74.1%, G 0.0%/0.0%, G+repair 3.8%/59.0%"
+   "statement": "logreg, stuck (3 runs): FAR/coverage B0 47.8%/100.0%, B2 34.4%/74.1%, G 0.0%/0.0%, G+repair 3.8%/59.1%"
   },
   {
    "claim_id": "failure-logreg-stuck",
@@ -1164,7 +1164,7 @@
     "decision-trace"
    ],
    "risk_tier": "high",
-   "statement": "logreg, two (1 runs): FAR/coverage B0 51.7%/100.0%, B2 45.7%/85.4%, G 0.0%/0.0%, G+repair 0.0%/0.0%"
+   "statement": "logreg, two (1 runs): FAR/coverage B0 51.7%/100.0%, B2 45.9%/85.7%, G 0.0%/0.0%, G+repair 0.0%/0.0%"
   },
   {
    "claim_id": "failure-logreg-two",
@@ -1231,7 +1231,7 @@
   {
    "claim_id": "decision:logreg/s532:clean:20:valve",
    "claim_type": "statistical",
-   "confidence": 0.91,
+   "confidence": 0.9118,
    "evidence_ids": [
     "uci447:electrical",
     "uci447:flow",
@@ -1247,7 +1247,7 @@
   {
    "claim_id": "decision:logreg/s532:clean:6:accumulator",
    "claim_type": "statistical",
-   "confidence": 0.5545,
+   "confidence": 0.5526,
    "evidence_ids": [
     "uci447:electrical",
     "uci447:flow",
@@ -1325,7 +1325,7 @@
    "statement": "dropout:PS1 cycle 93: cooler grade 100 (conformal set []; licenses nothing); re-derived without PS1"
   }
  ],
- "environment": "Linux x86_64, Python 3.13.18, numpy 2.5.3, scikit-learn 1.9.1, device cpu, 1 thread",
+ "environment": "Windows AMD64, Python 3.13.17, numpy 2.5.3, scikit-learn 1.9.1, device cpu, 1 thread",
  "failures_injected": [
   "dropout on PS1, TS1, FS1 (all test cycles)",
   "stuck on PS1, TS1, FS1 (all test cycles)",
@@ -2037,26 +2037,26 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/trace.jsonl.gz",
+   "payload_ref": "experiments\\smoke\\trace.jsonl.gz",
    "provenance": {
     "records": 6580,
-    "sha256": "d698f7bbf2b8d3a7d7b67e44888733e09d6ba8d8c2056f974a16ae61577837c5"
+    "sha256": "85c035f8eefaa261855281790ed9299f523afd53cf2cb999bc5f7357de2134d5"
    },
    "source": "decision-trace",
    "timestamp": "2026-11-06T00:00:00Z"
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json",
+   "payload_ref": "experiments\\smoke\\audit.json",
    "provenance": {
-    "sha256": "57748736bb4bedfd8d7e5ada442677d1f85872f87958f0683662012ba9b3d0e5"
+    "sha256": "cf7db8e47086f1bef203fd55a321695b813c5ec1e89ac8c87dfb329d1274d44b"
    },
    "source": "audit",
    "timestamp": "2026-11-06T00:00:00Z"
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/clean*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/clean*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2072,7 +2072,7 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/drift*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/drift*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2088,7 +2088,7 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/dropout*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/dropout*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2104,7 +2104,7 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/offset*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/offset*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2120,7 +2120,7 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/shift_unstable*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/shift_unstable*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2136,7 +2136,7 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/stuck*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/stuck*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2152,7 +2152,7 @@
   },
   {
    "modality": "derived",
-   "payload_ref": "experiments/smoke/audit.json#/results/*/two*",
+   "payload_ref": "experiments\\smoke\\audit.json#/results/*/two*",
    "provenance": {
     "partitions": {
      "logreg/s532": {
@@ -2170,17 +2170,17 @@
  "outcome": "defer",
  "run_id": "project-smoke-15e6aebc",
  "versions": {
-  "audit_sha256": "57748736bb4bedfd8d7e5ada442677d1f85872f87958f0683662012ba9b3d0e5",
+  "audit_sha256": "cf7db8e47086f1bef203fd55a321695b813c5ec1e89ac8c87dfb329d1274d44b",
   "code_sha256": "70073c778f32d9d7d8adf116d81997e38215959a53588d8d6a70c563910b7f47",
-  "config": "config/smoke.yaml",
+  "config": "config\\smoke.yaml",
   "config_sha256": "06d2594f4587d211db506c98323b4232a18495675b4c33c8bc09527f253fedd1",
   "dataset_manifest_sha256": "15e6aebc2ba27e786bc03f77749122d7389414e3f89b6f4586f3b019015bfe69",
   "numpy": "2.5.3",
-  "python": "3.13.18",
+  "python": "3.13.17",
   "schema": "1.0",
   "scikit-learn": "1.9.1",
   "scipy": "1.18.1",
-  "trace_sha256": "d698f7bbf2b8d3a7d7b67e44888733e09d6ba8d8c2056f974a16ae61577837c5"
+  "trace_sha256": "85c035f8eefaa261855281790ed9299f523afd53cf2cb999bc5f7357de2134d5"
  },
  "warrants": [
   {
@@ -2225,7 +2225,7 @@
    "assumptions": [
     "exchangeable calibration and test cycles"
    ],
-   "calibration": 0.5744,
+   "calibration": 0.5745,
    "claim_id": "a2-calibration-logreg-accumulator",
    "excludes": "unstable cycles, unseen severities, other rigs",
    "supports": "calibration of this component model on stable UCI-447 cycles"

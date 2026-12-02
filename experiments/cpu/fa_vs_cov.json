@@ -1,0 +1,104 @@
+{
+ "B0_always_act": {
+  "coverage": 100.0,
+  "false_admission": 35.01460510204082,
+  "ci": [
+   32.95492257653061,
+   36.995392168367346
+  ],
+  "families": [
+   "adv_offset",
+   "drift",
+   "dropout",
+   "gain",
+   "stuck",
+   "time_shift",
+   "two"
+  ]
+ },
+ "B1_sgr": {
+  "coverage": 41.91437244897959,
+  "false_admission": 6.985041836734695,
+  "ci": [
+   5.858180357142857,
+   8.103887295918366
+  ],
+  "families": [
+   "adv_offset",
+   "drift",
+   "dropout",
+   "gain",
+   "stuck",
+   "time_shift",
+   "two"
+  ]
+ },
+ "B2_conformal": {
+  "coverage": 81.1761275510204,
+  "false_admission": 26.891561224489795,
+  "ci": [
+   24.373319591836736,
+   29.28079224489796
+  ],
+  "families": [
+   "adv_offset",
+   "drift",
+   "dropout",
+   "gain",
+   "stuck",
+   "time_shift",
+   "two"
+  ]
+ },
+ "B3_anomaly": {
+  "coverage": 13.429805102040817,
+  "false_admission": 0.8472408163265307,
+  "ci": [
+   0.45266765306122453,
+   1.327609183673469
+  ],
+  "families": [
+   "adv_offset",
+   "drift",
+   "dropout",
+   "gain",
+   "stuck",
+   "time_shift",
+   "two"
+  ]
+ },
+ "G_full": {
+  "coverage": 13.604511224489798,
+  "false_admission": 1.6301897959183673,
+  "ci": [
+   1.1475566071428571,
+   2.227281836734693
+  ],
+  "families": [
+   "adv_offset",
+   "drift",
+   "dropout",
+   "gain",
+   "stuck",
+   "time_shift",
+   "two"
+  ]
+ },
+ "G_full_repair": {
+  "coverage": 38.53506326530612,
+  "false_admission": 2.870958163265306,
+  "ci": [
+   2.3102917857142864,
+   3.475935535714285
+  ],
+  "families": [
+   "adv_offset",
+   "drift",
+   "dropout",
+   "gain",
+   "stuck",
+   "time_shift",
+   "two"
+  ]
+ }
+}

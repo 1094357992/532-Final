@@ -1,7 +1,8 @@
 """Summarize a run's audit.json: means with bootstrap 95% CIs, tuning choices, FA by true condition.
 
 Usage: python scripts/summarize.py experiments/cpu/audit.json
-Writes summary.json and summary.md next to the audit. Deterministic (fixed bootstrap seed).
+Writes summary.json, summary.md, and the figure fa_vs_cov.png (+ fa_vs_cov.json with the plotted
+numbers, see scripts/make_figure.py) next to the audit. Deterministic (fixed bootstrap seed).
 
 Unit of resampling: one (seed, injected channel) run of a fault family; for clean and the natural
 partitions, one seed. Fault families used for tuning (config `tuning.families`) are marked; all
@@ -91,6 +92,9 @@ def main(path: Path):
     lines += ["## Tuned configuration per job", ""] + [f"- {k}: {v}" for k, v in out["tuning_selected"].items()]
     (path.parent / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from make_figure import main as make_figure  # noqa: E402
+    make_figure(path)
 
 
 if __name__ == "__main__":

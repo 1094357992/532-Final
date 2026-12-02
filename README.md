@@ -46,7 +46,9 @@ Each run writes `receipt.json`, `audit.json`, `compute.json` (wall time, peak me
 `trace.jsonl.gz` (every decision) to `experiments/<run_id>/`, and mirrors the latest run to
 `experiments/`. `python -m src run|evaluate ...` is an equivalent spelling.
 
-`python scripts/summarize.py experiments/cpu/audit.json` writes `summary.md` and `summary.json`:
+`python scripts/summarize.py experiments/cpu/audit.json` writes `summary.md`, `summary.json`, and the
+figure `fa_vs_cov.png` (false admission vs. coverage on held-out faults, with 95% CIs; the plotted numbers
+are in `fa_vs_cov.json`; `python scripts/make_figure.py` draws only the figure). The summary covers,
 per fault family, mean false admission, coverage, and unnecessary deferral with bootstrap 95% CIs,
 the tuned configuration per seed, false admission by true component condition, and the C2 false-flag
 rate by true condition on clean cycles.

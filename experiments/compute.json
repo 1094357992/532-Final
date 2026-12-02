@@ -4,14 +4,14 @@
   "peak_rss_mib": 16384,
   "wall_seconds": 7200
  },
- "cpu_count": 2,
+ "cpu_count": 20,
  "device": "cpu",
  "gpu_hours": 0.0,
- "peak_rss_mib": 1202.8,
+ "peak_rss_mib": 926.2,
  "peak_rss_note": "main process; workers measured separately",
  "run_id": "cpu",
  "threads_per_worker": 1,
- "wall_seconds": 2155.5,
- "worker_peak_rss_mib": 1085.0,
+ "wall_seconds": 2566.83,
+ "worker_peak_rss_mib": 1099.8,
  "workers": 2
 }

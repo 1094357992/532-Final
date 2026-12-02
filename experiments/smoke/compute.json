@@ -4,14 +4,14 @@
   "peak_rss_mib": 4096,
   "wall_seconds": 300
  },
- "cpu_count": 2,
+ "cpu_count": 20,
  "device": "cpu",
  "gpu_hours": 0.0,
- "peak_rss_mib": 657.1,
+ "peak_rss_mib": 631.5,
  "peak_rss_note": "main process; workers measured separately",
  "run_id": "smoke",
  "threads_per_worker": 1,
- "wall_seconds": 9.1,
+ "wall_seconds": 14.41,
  "worker_peak_rss_mib": 0.0,
  "workers": 1
 }
