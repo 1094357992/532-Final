@@ -53,6 +53,11 @@ per fault family, mean false admission, coverage, and unnecessary deferral with 
 the tuned configuration per seed, false admission by true component condition, and the C2 false-flag
 rate by true condition on clean cycles.
 
+`python scripts/make_curves.py experiments/cpu/trace.jsonl.gz` draws `risk_coverage.png` (and
+`risk_coverage.json`): selective risk vs. coverage when one confidence threshold is swept, for
+confidence-only, conformal, gate, and gate + repair, on clean cycles and on held-out faults. It reads
+only the decision trace, so no rerun is needed.
+
 ## Layout
 
 | Path | Contents |
