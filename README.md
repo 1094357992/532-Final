@@ -29,6 +29,11 @@ checker-aware adversarial bias.
 
 ## Reproduction gate (CPU only, no network)
 
+Python 3.13 is required. Run every step with the project environment (`.venv`): system Python does not have
+the packages, and `src.run` / `src.evaluate` then fail with `ModuleNotFoundError: No module named 'yaml'`.
+
+**Linux / macOS (bash):**
+
 ```bash
 python3.13 -m venv .venv && . .venv/bin/activate
 pip install --require-hashes -r requirements.lock     # exact, hashed pins (requirements.txt = top-level pins)
@@ -37,6 +42,24 @@ python -m src.run --config config/smoke.yaml --device cpu
 python -m src.evaluate --config config/cpu.yaml --device cpu
 python -m utilities.verification.validate --strict experiments/receipt.json
 ```
+
+**Windows (PowerShell):** run the lines one at a time. Windows PowerShell does not accept `&&`, and
+`.venv/bin/activate` exists only on Linux and macOS. Calling `.venv\Scripts\python.exe` directly avoids
+activating the environment, which PowerShell's script policy may block.
+
+```powershell
+python --version                      # must print Python 3.13.x
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.lock
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m src.run --config config/smoke.yaml --device cpu
+.\.venv\Scripts\python.exe -m src.evaluate --config config/cpu.yaml --device cpu
+.\.venv\Scripts\python.exe -m utilities.verification.validate --strict experiments/receipt.json
+```
+
+Expected: `11 passed`; the smoke run takes about 15 s; the full CPU evaluation about 43 min (two workers);
+the validator prints `VALID — project run ...`. Each run rewrites the files under `experiments/`, so the
+committed results are the ones the report quotes; run the gate in a separate clone if you want to keep them.
 
 The dataset archive is bundled in `data/`. On first use, `run`/`evaluate` check its SHA-256 against
 `data/manifest.json`, unpack it into `data/raw/`, and check every file hash (fail closed on any mismatch).
