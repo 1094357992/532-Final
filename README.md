@@ -67,6 +67,15 @@ writes `breakdowns.json`: the final route of every claim per fault family, false
 risk tier, and the two worked decisions (report Tables 4, 8, 9). All three read only the decision trace
 (about 10 s each).
 
+## Report and poster
+
+- Final report: `docs/report/HydroGate_Final_Report_YilongPeng.pdf` (6 pages, references and reproducibility appendix included).
+- Report source: `docs/report/source/` (`report.tex`, figures, and `make_numbers.py`). Every number and table in the
+  report is generated from the run outputs: `python docs/report/source/make_numbers.py experiments docs/report/source/numbers.tex`,
+  then compile `report.tex` with pdfLaTeX.
+- Poster: `docs/poster/HydroGate_Poster_YilongPeng.pdf` (44 x 34 in) and the editable `.pptx`.
+- Progress-gate demonstration (2026-12-01): `docs/progress/HydroGate_gate_demonstration.pdf`; progress review: `HydroGate_progress_review.pdf`.
+
 ## Layout
 
 | Path | Contents |
@@ -77,7 +86,7 @@ risk tier, and the two worked decisions (report Tables 4, 8, 9). All three read 
 | `utilities/verification/` | course `schema.py` + `validate.py` (verbatim from the A2 release), `trace_audit.py` (ours) |
 | `tests/` | exhaustive fail-closed gate test, checker, baseline, and manifest-tamper tests, bit-identical replay test |
 | `experiments/` | receipts, audits, compute records, decision traces for `smoke` and `cpu` |
-| `docs/` | data-access confirmation, scale-up note (none requested) |
+| `docs/` | final report (`report/`, with LaTeX source), poster (`poster/`), progress-gate demonstration (`progress/`), data-access confirmation, scale-up note (none requested) |
 
 ## Graduate-track requirements
 
