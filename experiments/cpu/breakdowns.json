@@ -1,0 +1,516 @@
+{
+ "routes": {
+  "clean": {
+   "act": 71.9106463878327,
+   "repair_act": 0.42775665399239543,
+   "request_evidence": 17.229087452471482,
+   "defer": 5.964828897338403,
+   "hand_off": 4.467680608365019,
+   "precision_of_actions": 96.25492772667543,
+   "claims": 4208
+  },
+  "dropout": {
+   "act": 0.0,
+   "repair_act": 69.57835415535035,
+   "request_evidence": 17.796034763715372,
+   "defer": 8.27675176534492,
+   "hand_off": 4.348859315589354,
+   "precision_of_actions": 95.85752622590876,
+   "claims": 29456
+  },
+  "stuck": {
+   "act": 0.0,
+   "repair_act": 60.90439978272678,
+   "request_evidence": 15.41621401412276,
+   "defer": 7.584193373166757,
+   "hand_off": 16.095192829983706,
+   "precision_of_actions": 95.61872909698997,
+   "claims": 29456
+  },
+  "gain": {
+   "act": 24.599402498642043,
+   "repair_act": 14.86284627919609,
+   "request_evidence": 10.374796306355242,
+   "defer": 4.172324823465508,
+   "hand_off": 45.99063009234112,
+   "precision_of_actions": 95.12216104611149,
+   "claims": 29456
+  },
+  "time_shift": {
+   "act": 48.02077675176535,
+   "repair_act": 0.4073872895165671,
+   "request_evidence": 11.878734383487235,
+   "defer": 6.616648560564911,
+   "hand_off": 33.076453014665944,
+   "precision_of_actions": 87.59901857693656,
+   "claims": 29456
+  },
+  "drift": {
+   "act": 19.622487778381313,
+   "repair_act": 21.628870179250406,
+   "request_evidence": 9.930065181966322,
+   "defer": 6.504617055947854,
+   "hand_off": 42.3139598044541,
+   "precision_of_actions": 91.41634433379969,
+   "claims": 29456
+  },
+  "two": {
+   "act": 1.015922053231939,
+   "repair_act": 8.109553231939163,
+   "request_evidence": 2.031844106463878,
+   "defer": 11.0444391634981,
+   "hand_off": 77.79824144486692,
+   "precision_of_actions": 79.36197916666667,
+   "claims": 16832
+  },
+  "adv_offset": {
+   "act": 1.9419115163796015,
+   "repair_act": 0.0,
+   "request_evidence": 0.008443093549476529,
+   "defer": 6.214116852414724,
+   "hand_off": 91.8355285376562,
+   "precision_of_actions": 29.130434782608695,
+   "claims": 11844
+  },
+  "offset": {
+   "act": 11.057170016295492,
+   "repair_act": 51.99959261271049,
+   "request_evidence": 16.173275393807714,
+   "defer": 7.757332971211298,
+   "hand_off": 13.012629005975013,
+   "precision_of_actions": 93.24862711316895,
+   "claims": 29456
+  },
+  "spike": {
+   "act": 7.336366105377512,
+   "repair_act": 62.041689299293864,
+   "request_evidence": 17.836773492667028,
+   "defer": 8.273356871265616,
+   "hand_off": 4.511814231395981,
+   "precision_of_actions": 95.69387355646897,
+   "claims": 29456
+  },
+  "shift_unstable": {
+   "act": 46.897590361445786,
+   "repair_act": 0.15060240963855423,
+   "request_evidence": 35.69277108433735,
+   "defer": 8.885542168674698,
+   "hand_off": 8.373493975903614,
+   "precision_of_actions": 95.26248399487837,
+   "claims": 3320
+  },
+  "novel_severity": {
+   "act": 69.75920679886686,
+   "repair_act": 0.141643059490085,
+   "request_evidence": 13.385269121813032,
+   "defer": 11.048158640226628,
+   "hand_off": 5.665722379603399,
+   "precision_of_actions": 61.39817629179331,
+   "claims": 1412
+  },
+  "held_out": {
+   "act": 13.600071514057177,
+   "repair_act": 25.070201559711336,
+   "request_evidence": 9.633733121380041,
+   "defer": 7.201870227771825,
+   "hand_off": 44.49412357707962,
+   "precision_of_actions": 82.01517046128883,
+   "claims": 25136.571428571428
+  }
+ },
+ "tiers": {
+  "clean": {
+   "medium": {
+    "share_of_claims": 44.510456273764255,
+    "B2_fa": 5.4991991457554725,
+    "B2_cov": 77.5760811532301,
+    "GR_fa": 5.552589428723972,
+    "GR_cov": 77.5760811532301
+   },
+   "high": {
+    "share_of_claims": 34.03041825095057,
+    "B2_fa": 0.5586592178770949,
+    "B2_cov": 78.56145251396649,
+    "GR_fa": 0.5586592178770949,
+    "GR_cov": 78.56145251396649
+   },
+   "critical": {
+    "share_of_claims": 21.45912547528517,
+    "B2_fa": 0.22148394241417496,
+    "B2_cov": 56.25692137320044,
+    "GR_fa": 0.22148394241417496,
+    "GR_cov": 51.605758582502766
+   }
+  },
+  "dropout": {
+   "medium": {
+    "share_of_claims": 45.39312873438349,
+    "B2_fa": 11.82409692618353,
+    "B2_cov": 75.54408795153691,
+    "GR_fa": 4.786478199087577,
+    "GR_cov": 76.20970757609753
+   },
+   "high": {
+    "share_of_claims": 33.05268875611081,
+    "B2_fa": 1.8385373870172554,
+    "B2_cov": 69.11462612982744,
+    "GR_fa": 1.4893179950698439,
+    "GR_cov": 76.3557929334429
+   },
+   "critical": {
+    "share_of_claims": 21.554182509505704,
+    "B2_fa": 5.906441959363679,
+    "B2_cov": 54.08725783587967,
+    "GR_fa": 1.0080327610647346,
+    "GR_cov": 45.21971964088833
+   }
+  },
+  "stuck": {
+   "medium": {
+    "share_of_claims": 37.0688484519283,
+    "B2_fa": 33.02500228958696,
+    "B2_cov": 88.26815642458101,
+    "GR_fa": 4.23115669933144,
+    "GR_cov": 72.29599780199652
+   },
+   "high": {
+    "share_of_claims": 36.27104834329169,
+    "B2_fa": 27.985773118682143,
+    "B2_cov": 82.85286409584425,
+    "GR_fa": 1.2167727442905278,
+    "GR_cov": 64.03968551104455
+   },
+   "critical": {
+    "share_of_claims": 26.66010320478001,
+    "B2_fa": 40.85063033235706,
+    "B2_cov": 83.26754106710811,
+    "GR_fa": 2.4703934801986502,
+    "GR_cov": 40.79969438431173
+   }
+  },
+  "gain": {
+   "medium": {
+    "share_of_claims": 42.568576860401954,
+    "B2_fa": 20.36845043464391,
+    "B2_cov": 83.5313820878858,
+    "GR_fa": 3.5808278172103036,
+    "GR_cov": 42.96195868889066
+   },
+   "high": {
+    "share_of_claims": 38.902091254752854,
+    "B2_fa": 16.982284667073916,
+    "B2_cov": 79.51828257265032,
+    "GR_fa": 0.855222968845449,
+    "GR_cov": 40.95470808971115
+   },
+   "critical": {
+    "share_of_claims": 18.529331884845192,
+    "B2_fa": 14.474166361304507,
+    "B2_cov": 63.558079882740934,
+    "GR_fa": 0.36643459142543056,
+    "GR_cov": 28.28875045804324
+   }
+  },
+  "time_shift": {
+   "medium": {
+    "share_of_claims": 39.39774579033134,
+    "B2_fa": 24.696251615682897,
+    "B2_cov": 83.93795777682034,
+    "GR_fa": 6.790176647996553,
+    "GR_cov": 55.519172770357606
+   },
+   "high": {
+    "share_of_claims": 34.33256382400869,
+    "B2_fa": 16.77049342430535,
+    "B2_cov": 80.2828043112825,
+    "GR_fa": 7.455750024720657,
+    "GR_cov": 56.71907445861762
+   },
+   "critical": {
+    "share_of_claims": 26.269690385659967,
+    "B2_fa": 31.81700697854743,
+    "B2_cov": 78.3277332644094,
+    "GR_fa": 2.9335745670715947,
+    "GR_cov": 26.957870250710776
+   }
+  },
+  "drift": {
+   "medium": {
+    "share_of_claims": 38.76969038565997,
+    "B2_fa": 27.583187390542907,
+    "B2_cov": 88.9492119089317,
+    "GR_fa": 5.131348511383537,
+    "GR_cov": 47.60945709281962
+   },
+   "high": {
+    "share_of_claims": 39.03109722976643,
+    "B2_fa": 24.171523006001564,
+    "B2_cov": 80.4296773071236,
+    "GR_fa": 3.0877620248760547,
+    "GR_cov": 40.793250413151256
+   },
+   "critical": {
+    "share_of_claims": 22.199212384573602,
+    "B2_fa": 25.829637559259826,
+    "B2_cov": 73.28337666309834,
+    "GR_fa": 1.5598715399908243,
+    "GR_cov": 30.95274506805322
+   }
+  },
+  "two": {
+   "medium": {
+    "share_of_claims": 38.80109315589353,
+    "B2_fa": 49.28801102434543,
+    "B2_cov": 91.90016842749962,
+    "GR_fa": 2.66421681212678,
+    "GR_cov": 13.014852243148063
+   },
+   "high": {
+    "share_of_claims": 37.036596958174904,
+    "B2_fa": 41.93134424125762,
+    "B2_cov": 92.33237086942573,
+    "GR_fa": 2.1976259223612447,
+    "GR_cov": 6.705165222970805
+   },
+   "critical": {
+    "share_of_claims": 24.16230988593156,
+    "B2_fa": 46.86501106466683,
+    "B2_cov": 82.86206048684534,
+    "GR_fa": 0.1475288910745021,
+    "GR_cov": 6.58962380132776
+   }
+  },
+  "adv_offset": {
+   "medium": {
+    "share_of_claims": 51.08915906788247,
+    "B2_fa": 40.951908775409024,
+    "B2_cov": 87.42356635266898,
+    "GR_fa": 1.6691455957692942,
+    "GR_cov": 2.528507684680218
+   },
+   "high": {
+    "share_of_claims": 29.01046943600135,
+    "B2_fa": 19.674039580908033,
+    "B2_cov": 79.62747380675204,
+    "GR_fa": 0.640279394644936,
+    "GR_cov": 0.640279394644936
+   },
+   "critical": {
+    "share_of_claims": 19.900371496116176,
+    "B2_fa": 36.23249893932966,
+    "B2_cov": 77.47136190072126,
+    "GR_fa": 1.6970725498515062,
+    "GR_cov": 2.333474756045821
+   }
+  },
+  "offset": {
+   "medium": {
+    "share_of_claims": 38.42001629549158,
+    "B2_fa": 32.7030131660334,
+    "B2_cov": 90.30661836175665,
+    "GR_fa": 4.612529822391093,
+    "GR_cov": 73.02288592383141
+   },
+   "high": {
+    "share_of_claims": 40.039380771319934,
+    "B2_fa": 34.11056469391216,
+    "B2_cov": 87.6547396981516,
+    "GR_fa": 4.900797015431575,
+    "GR_cov": 63.20162794641343
+   },
+   "critical": {
+    "share_of_claims": 21.540602933188485,
+    "B2_fa": 38.707643814026795,
+    "B2_cov": 79.57446808510639,
+    "GR_fa": 2.4271079590228526,
+    "GR_cov": 45.011820330969265
+   }
+  },
+  "spike": {
+   "medium": {
+    "share_of_claims": 41.45844649646931,
+    "B2_fa": 35.66164428431051,
+    "B2_cov": 88.00360301342941,
+    "GR_fa": 4.241729446446119,
+    "GR_cov": 71.38879790370127
+   },
+   "high": {
+    "share_of_claims": 34.75353068984248,
+    "B2_fa": 24.284458337403535,
+    "B2_cov": 80.15043469766533,
+    "GR_fa": 1.0061541467226727,
+    "GR_cov": 80.2969620005861
+   },
+   "critical": {
+    "share_of_claims": 23.78802281368821,
+    "B2_fa": 39.64606821749679,
+    "B2_cov": 82.3747680890538,
+    "GR_fa": 3.6963036963036964,
+    "GR_cov": 49.92150706436421
+   }
+  },
+  "shift_unstable": {
+   "medium": {
+    "share_of_claims": 17.379518072289155,
+    "B2_fa": 14.038128249566725,
+    "B2_cov": 50.08665511265165,
+    "GR_fa": 12.824956672443674,
+    "GR_cov": 48.7001733102253
+   },
+   "high": {
+    "share_of_claims": 65.72289156626506,
+    "B2_fa": 0.0,
+    "B2_cov": 58.20348304307974,
+    "GR_fa": 0.0,
+    "GR_cov": 56.507791017415215
+   },
+   "critical": {
+    "share_of_claims": 16.897590361445783,
+    "B2_fa": 0.0,
+    "B2_cov": 17.46880570409982,
+    "GR_fa": 0.0,
+    "GR_cov": 8.556149732620321
+   }
+  },
+  "novel_severity": {
+   "medium": {
+    "share_of_claims": 53.11614730878187,
+    "B2_fa": 51.86666666666667,
+    "B2_cov": 80.66666666666667,
+    "GR_fa": 50.8,
+    "GR_cov": 79.6
+   },
+   "high": {
+    "share_of_claims": 21.31728045325779,
+    "B2_fa": 0.0,
+    "B2_cov": 85.71428571428571,
+    "GR_fa": 0.0,
+    "GR_cov": 84.0531561461794
+   },
+   "critical": {
+    "share_of_claims": 25.56657223796034,
+    "B2_fa": 3.3240997229916895,
+    "B2_cov": 50.13850415512465,
+    "GR_fa": 0.0,
+    "GR_cov": 37.95013850415513
+   }
+  },
+  "held_out": {
+   "medium": {
+    "share_of_claims": 41.869748920925865,
+    "B2_fa": 29.67670120805638,
+    "B2_cov": 85.65064727570348,
+    "GR_fa": 4.121907183272212,
+    "GR_cov": 44.30566483685574
+   },
+   "high": {
+    "share_of_claims": 35.37665082887239,
+    "B2_fa": 21.33628506074941,
+    "B2_cov": 80.59401415612942,
+    "GR_fa": 2.4203901535441017,
+    "GR_cov": 40.88685086051189
+   },
+   "critical": {
+    "share_of_claims": 22.753600250201746,
+    "B2_fa": 28.853627599261284,
+    "B2_cov": 73.26534444297185,
+    "GR_fa": 1.454701197239606,
+    "GR_cov": 25.87741119419727
+   }
+  }
+ },
+ "examples": {
+  "logreg/s0:stuck:PS1:19:cooler": {
+   "action": null,
+   "claim": 3,
+   "component": "cooler",
+   "cond": "stuck:PS1",
+   "conf": 0.9992,
+   "cycle": 19,
+   "decision": "hand_off",
+   "id": "logreg/s0:stuck:PS1:19:cooler",
+   "obligations": {
+    "ANOM_conformal": "FAIL",
+    "O1_integrity": "FAIL",
+    "O2_physics": "FAIL",
+    "O2_physics_virtual": "FAIL",
+    "O3_confidence": "PASS",
+    "O4_causal_signature": "FAIL",
+    "O5_conformal_singleton": "PASS",
+    "SGR_threshold": "PASS"
+   },
+   "required": [
+    "O1_integrity",
+    "O2_physics",
+    "O3_confidence",
+    "O4_causal_signature",
+    "O5_conformal_singleton"
+   ],
+   "set": [
+    3
+   ],
+   "tier": "critical",
+   "truth": 20
+  },
+  "logreg/s0:stuck:PS1:114:pump": {
+   "action": null,
+   "claim": 2,
+   "component": "pump",
+   "cond": "stuck:PS1",
+   "conf": 1.0,
+   "cycle": 114,
+   "decision": "repair",
+   "id": "logreg/s0:stuck:PS1:114:pump",
+   "obligations": {
+    "ANOM_conformal": "FAIL",
+    "O1_integrity": "FAIL",
+    "O2_physics": "FAIL",
+    "O2_physics_virtual": "FAIL",
+    "O3_confidence": "PASS",
+    "O4_causal_signature": "PASS",
+    "O5_conformal_singleton": "PASS",
+    "SGR_threshold": "FAIL"
+   },
+   "repair": {
+    "action": "STOP_AND_SERVICE",
+    "claim": 2,
+    "conf": 0.9913,
+    "decision": "act",
+    "dropped": "PS1",
+    "obligations": {
+     "ANOM_conformal": "FAIL",
+     "O1_integrity": "PASS",
+     "O2_physics": "PASS",
+     "O2_physics_virtual": "PASS",
+     "O3_confidence": "PASS",
+     "O4_causal_signature": "PASS",
+     "O5_conformal_singleton": "PASS",
+     "SGR_threshold": "FAIL"
+    },
+    "required": [
+     "O1_integrity",
+     "O2_physics",
+     "O3_confidence",
+     "O4_causal_signature",
+     "O5_conformal_singleton"
+    ],
+    "set": [
+     2
+    ],
+    "tier": "critical"
+   },
+   "required": [
+    "O1_integrity",
+    "O2_physics",
+    "O3_confidence",
+    "O4_causal_signature",
+    "O5_conformal_singleton"
+   ],
+   "set": [
+    2
+   ],
+   "tier": "critical",
+   "truth": 2
+  }
+ }
+}

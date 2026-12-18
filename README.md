@@ -58,6 +58,15 @@ rate by true condition on clean cycles.
 confidence-only, conformal, gate, and gate + repair, on clean cycles and on held-out faults. It reads
 only the decision trace, so no rerun is needed.
 
+`python scripts/ablate_checks.py experiments/cpu` writes `check_ablation.json`: the gate re-applied with
+every subset of C1, C2, and A3 (with and without repair), with false admission, coverage, miss rate, and
+false-alarm rate per fault family (report Table 6). `python scripts/confusion_matrix.py experiments/cpu`
+writes `confusion_matrix.json`: TP / TN / FP / FN for B0, B1, B1-SGR, B2, B3, the gate, and HydroGate,
+where positive means the claim is blocked (report Table 7). `python scripts/breakdowns.py experiments/cpu`
+writes `breakdowns.json`: the final route of every claim per fault family, false admission and coverage per
+risk tier, and the two worked decisions (report Tables 4, 8, 9). All three read only the decision trace
+(about 10 s each).
+
 ## Layout
 
 | Path | Contents |

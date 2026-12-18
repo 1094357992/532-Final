@@ -1,0 +1,1906 @@
+{
+ "logreg": {
+  "C1+C2+A3+R": {
+   "families": {
+    "clean": {
+     "false_admission": 2.5913519969475476,
+     "coverage": 72.0264542417324,
+     "miss_rate": 22.38044040240294,
+     "false_alarm_rate": 20.58821341351499,
+     "unnecessary_deferral": 17.988899111877675
+    },
+    "dropout": {
+     "false_admission": 2.759158395272839,
+     "coverage": 69.23337755218354,
+     "miss_rate": 22.66791589022813,
+     "false_alarm_rate": 23.43365348690622,
+     "unnecessary_deferral": 20.31411360728042
+    },
+    "stuck": {
+     "false_admission": 2.5493002638213587,
+     "coverage": 60.64257232907604,
+     "miss_rate": 19.81458051295104,
+     "false_alarm_rate": 31.84608746682987,
+     "unnecessary_deferral": 22.96363067289896
+    },
+    "offset": {
+     "false_admission": 4.297216261559206,
+     "coverage": 62.18641189092537,
+     "miss_rate": 24.259372391454622,
+     "false_alarm_rate": 30.33075866671893,
+     "unnecessary_deferral": 23.769115100486317
+    },
+    "gain": {
+     "false_admission": 1.9311777367653191,
+     "coverage": 39.6406015907623,
+     "miss_rate": 12.718589116745886,
+     "false_alarm_rate": 54.7783888360591,
+     "unnecessary_deferral": 41.82578522514608
+    },
+    "time_shift": {
+     "false_admission": 5.913809321467826,
+     "coverage": 48.07268467777756,
+     "miss_rate": 22.45385275838391,
+     "false_alarm_rate": 46.87710187050131,
+     "unnecessary_deferral": 27.032388542985693
+    },
+    "spike": {
+     "false_admission": 2.870667142187957,
+     "coverage": 69.04345144511355,
+     "miss_rate": 22.94153166417264,
+     "false_alarm_rate": 23.525607391673766,
+     "unnecessary_deferral": 20.335855838429598
+    },
+    "drift": {
+     "false_admission": 3.603238220171621,
+     "coverage": 41.042267591322535,
+     "miss_rate": 16.33683202455689,
+     "false_alarm_rate": 51.288307326377776,
+     "unnecessary_deferral": 36.4509597239169
+    },
+    "two": {
+     "false_admission": 1.8071932007433282,
+     "coverage": 8.922333666549266,
+     "miss_rate": 4.59709845231998,
+     "false_alarm_rate": 87.9553398579953,
+     "unnecessary_deferral": 41.8374598080525
+    },
+    "adv_offset": {
+     "false_admission": 1.5328402923996383,
+     "coverage": 2.1917510167583405,
+     "miss_rate": 2.5115702154367416,
+     "false_alarm_rate": 98.34058212775032,
+     "unnecessary_deferral": 55.79599128749914
+    },
+    "shift_unstable": {
+     "false_admission": 2.2960447426378874,
+     "coverage": 46.64794897887819,
+     "miss_rate": 17.04268145647456,
+     "false_alarm_rate": 49.521721449368634,
+     "unnecessary_deferral": 43.20827066673018
+    },
+    "novel_severity": {
+     "false_admission": 26.750284301372783,
+     "coverage": 69.68560082522089,
+     "miss_rate": 65.0605750025433,
+     "false_alarm_rate": 26.730766818164334,
+     "unnecessary_deferral": 15.723665579141898
+    }
+   },
+   "held_out": {
+    "false_admission": 2.870959632948847,
+    "coverage": 38.5350840606328,
+    "miss_rate": 14.442919852946082,
+    "false_alarm_rate": 56.359922996059986,
+    "unnecessary_deferral": 35.1743326953971
+   }
+  },
+  "C1+C2+R": {
+   "families": {
+    "clean": {
+     "false_admission": 2.6133784286656097,
+     "coverage": 73.11059232202683,
+     "miss_rate": 22.559011830974367,
+     "false_alarm_rate": 19.35908092357858,
+     "unnecessary_deferral": 16.926787463301302
+    },
+    "dropout": {
+     "false_admission": 2.772777668804007,
+     "coverage": 71.8393499540815,
+     "miss_rate": 22.772702727907177,
+     "false_alarm_rate": 20.43873414985761,
+     "unnecessary_deferral": 17.721760478913627
+    },
+    "stuck": {
+     "false_admission": 2.5629195373525264,
+     "coverage": 63.10557873735617,
+     "miss_rate": 19.916833197152535,
+     "false_alarm_rate": 29.005471170532736,
+     "unnecessary_deferral": 20.51424353815
+    },
+    "offset": {
+     "false_admission": 4.310361306937574,
+     "coverage": 64.62557762563627,
+     "miss_rate": 24.335532829533683,
+     "false_alarm_rate": 27.462976964762362,
+     "unnecessary_deferral": 21.343094411153785
+    },
+    "gain": {
+     "false_admission": 1.9374710029704796,
+     "coverage": 40.26933372475055,
+     "miss_rate": 12.772754178997202,
+     "false_alarm_rate": 54.03976197189578,
+     "unnecessary_deferral": 41.20334635736299
+    },
+    "time_shift": {
+     "false_admission": 8.98246820721515,
+     "coverage": 52.249449431280546,
+     "miss_rate": 28.376583495131708,
+     "false_alarm_rate": 45.05564335435,
+     "unnecessary_deferral": 25.924282675230028
+    },
+    "spike": {
+     "false_admission": 2.9001637227626964,
+     "coverage": 71.63292678688497,
+     "miss_rate": 23.184324357378102,
+     "false_alarm_rate": 20.56267814262037,
+     "unnecessary_deferral": 17.775877077232927
+    },
+    "drift": {
+     "false_admission": 3.6195720410601937,
+     "coverage": 42.351214605492025,
+     "miss_rate": 16.41558102207533,
+     "false_alarm_rate": 49.57209845152575,
+     "unnecessary_deferral": 35.15834653063598
+    },
+    "two": {
+     "false_admission": 3.4157184769267985,
+     "coverage": 11.952577428828024,
+     "miss_rate": 8.995738375616815,
+     "false_alarm_rate": 85.60679413071367,
+     "unnecessary_deferral": 40.41574132195721
+    },
+    "adv_offset": {
+     "false_admission": 1.5726999862771893,
+     "coverage": 2.2316107106358913,
+     "miss_rate": 2.57662355917861,
+     "false_alarm_rate": 98.34058212775032,
+     "unnecessary_deferral": 55.79599128749914
+    },
+    "shift_unstable": {
+     "false_admission": 2.2960447426378874,
+     "coverage": 47.83832406084092,
+     "miss_rate": 17.04268145647456,
+     "false_alarm_rate": 48.21930669037913,
+     "unnecessary_deferral": 42.01789558476745
+    },
+    "novel_severity": {
+     "false_admission": 27.713128532887104,
+     "coverage": 73.05560686044873,
+     "miss_rate": 67.63541067763225,
+     "false_alarm_rate": 22.85145647333675,
+     "unnecessary_deferral": 13.316503775428368
+    }
+   },
+   "held_out": {
+    "false_admission": 3.5519467029437637,
+    "coverage": 40.5713020846321,
+    "miss_rate": 15.975259508008481,
+    "false_alarm_rate": 54.57986933666084,
+    "unnecessary_deferral": 33.819101741392714
+   }
+  },
+  "C1+C2+A3": {
+   "families": {
+    "clean": {
+     "false_admission": 2.5472991335114243,
+     "coverage": 71.62997847080729,
+     "miss_rate": 21.966906567816473,
+     "false_alarm_rate": 20.954338750527505,
+     "unnecessary_deferral": 18.29726915593054
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 80.4015722856184
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 61.002174329024804
+    },
+    "offset": {
+     "false_admission": 2.375129278500348,
+     "coverage": 11.10758387515208,
+     "miss_rate": 8.66293585724104,
+     "false_alarm_rate": 88.2637202500563,
+     "unnecessary_deferral": 51.333906655151566
+    },
+    "gain": {
+     "false_admission": 1.3503321569952278,
+     "coverage": 24.7175848921819,
+     "miss_rate": 9.0858025921782,
+     "false_alarm_rate": 72.55115998104465,
+     "unnecessary_deferral": 49.37610578414684
+    },
+    "time_shift": {
+     "false_admission": 5.8465708579699225,
+     "coverage": 47.68428255818827,
+     "miss_rate": 22.1137555634229,
+     "false_alarm_rate": 47.30374342023165,
+     "unnecessary_deferral": 27.349296505353408
+    },
+    "spike": {
+     "false_admission": 0.38941968152533785,
+     "coverage": 7.3761195869651734,
+     "miss_rate": 2.4831228206742275,
+     "false_alarm_rate": 91.42586779789407,
+     "unnecessary_deferral": 53.67674474283581
+    },
+    "drift": {
+     "false_admission": 2.6505012319436227,
+     "coverage": 19.56178259979578,
+     "miss_rate": 9.961786636228348,
+     "false_alarm_rate": 76.87065648514535,
+     "unnecessary_deferral": 49.114253089768866
+    },
+    "two": {
+     "false_admission": 0.03121361454162238,
+     "coverage": 1.0763397512867168,
+     "miss_rate": 0.06535670375186171,
+     "false_alarm_rate": 97.96461790563401,
+     "unnecessary_deferral": 48.03791534637867
+    },
+    "adv_offset": {
+     "false_admission": 1.5328402923996383,
+     "coverage": 2.1917510167583405,
+     "miss_rate": 2.5115702154367416,
+     "false_alarm_rate": 98.34058212775032,
+     "unnecessary_deferral": 55.79599128749914
+    },
+    "shift_unstable": {
+     "false_admission": 2.2960447426378874,
+     "coverage": 46.49071627447567,
+     "miss_rate": 17.04268145647456,
+     "false_alarm_rate": 49.707941188660996,
+     "unnecessary_deferral": 43.3655033711327
+    },
+    "novel_severity": {
+     "false_admission": 26.672159301372783,
+     "coverage": 69.52935082522089,
+     "miss_rate": 64.86640024526176,
+     "false_alarm_rate": 26.8614857724127,
+     "unnecessary_deferral": 15.801790579141898
+    }
+   },
+   "held_out": {
+    "false_admission": 1.6302083076928617,
+    "coverage": 13.604534402601573,
+    "miss_rate": 6.248324530145436,
+    "false_alarm_rate": 84.71867998854371,
+    "unnecessary_deferral": 53.0110440896843
+   }
+  },
+  "C1+C2": {
+   "families": {
+    "clean": {
+     "false_admission": 2.5472991335114243,
+     "coverage": 72.69209011938366,
+     "miss_rate": 21.966906567816473,
+     "false_alarm_rate": 19.7252062605911,
+     "unnecessary_deferral": 17.235157507354167
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 80.4015722856184
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 61.002174329024804
+    },
+    "offset": {
+     "false_admission": 2.3783180540105517,
+     "coverage": 11.35453811109928,
+     "miss_rate": 8.673799518294814,
+     "false_alarm_rate": 87.9186224426873,
+     "unnecessary_deferral": 51.09014119471457
+    },
+    "gain": {
+     "false_admission": 1.3503321569952278,
+     "coverage": 25.100876431614115,
+     "miss_rate": 9.0858025921782,
+     "false_alarm_rate": 72.11204048450325,
+     "unnecessary_deferral": 48.99281424471462
+    },
+    "time_shift": {
+     "false_admission": 8.890056678896604,
+     "coverage": 51.82782912226108,
+     "miss_rate": 27.938220324264293,
+     "false_alarm_rate": 45.49265859408631,
+     "unnecessary_deferral": 26.249235762207284
+    },
+    "spike": {
+     "false_admission": 0.40529698856890944,
+     "coverage": 7.505153529952409,
+     "miss_rate": 2.515562161784545,
+     "false_alarm_rate": 91.26424914830996,
+     "unnecessary_deferral": 53.56358810689214
+    },
+    "drift": {
+     "false_admission": 2.6605417866270344,
+     "coverage": 20.299223258977847,
+     "miss_rate": 9.987240134948046,
+     "false_alarm_rate": 75.93215257153535,
+     "unnecessary_deferral": 48.38685298527021
+    },
+    "two": {
+     "false_admission": 0.03121361454162238,
+     "coverage": 1.0763397512867168,
+     "miss_rate": 0.06535670375186171,
+     "false_alarm_rate": 97.96461790563401,
+     "unnecessary_deferral": 48.03791534637867
+    },
+    "adv_offset": {
+     "false_admission": 1.5726999862771893,
+     "coverage": 2.2316107106358913,
+     "miss_rate": 2.57662355917861,
+     "false_alarm_rate": 98.34058212775032,
+     "unnecessary_deferral": 55.79599128749914
+    },
+    "shift_unstable": {
+     "false_admission": 2.2960447426378874,
+     "coverage": 47.6496448155579,
+     "miss_rate": 17.04268145647456,
+     "false_alarm_rate": 48.442770377529975,
+     "unnecessary_deferral": 42.20657483005047
+    },
+    "novel_severity": {
+     "false_admission": 27.635003532887104,
+     "coverage": 72.89935686044873,
+     "miss_rate": 67.44123592035069,
+     "false_alarm_rate": 22.982175427585116,
+     "unnecessary_deferral": 13.394628775428368
+    }
+   },
+   "held_out": {
+    "false_admission": 2.072120603333954,
+    "coverage": 14.362268467825093,
+    "miss_rate": 7.09332047347443,
+    "false_alarm_rate": 84.26315024050132,
+    "unnecessary_deferral": 52.69522232010188
+   }
+  },
+  "C1+A3": {
+   "families": {
+    "clean": {
+     "false_admission": 2.5472991335114243,
+     "coverage": 71.68126052208933,
+     "miss_rate": 21.966906567816473,
+     "false_alarm_rate": 20.894637257990194,
+     "unnecessary_deferral": 18.24598710464849
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 80.4015722856184
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 61.002174329024804
+    },
+    "offset": {
+     "false_admission": 5.65132424451861,
+     "coverage": 18.79647034143259,
+     "miss_rate": 16.22576363777159,
+     "false_alarm_rate": 81.02992869843763,
+     "unnecessary_deferral": 46.92121515488932
+    },
+    "gain": {
+     "false_admission": 8.898861132152822,
+     "coverage": 57.68145920233396,
+     "miss_rate": 32.2288294767933,
+     "false_alarm_rate": 37.34214571248913,
+     "unnecessary_deferral": 23.96076044915237
+    },
+    "time_shift": {
+     "false_admission": 18.893090803200764,
+     "coverage": 74.33959196772557,
+     "miss_rate": 47.04645459108263,
+     "false_alarm_rate": 18.826974915932695,
+     "unnecessary_deferral": 13.740507041046953
+    },
+    "spike": {
+     "false_admission": 0.38941968152533785,
+     "coverage": 7.383445594291179,
+     "miss_rate": 2.4831228206742275,
+     "false_alarm_rate": 91.41746443654952,
+     "unnecessary_deferral": 53.6694187355098
+    },
+    "drift": {
+     "false_admission": 13.398250039129168,
+     "coverage": 50.65984977277994,
+     "miss_rate": 34.78565630050237,
+     "false_alarm_rate": 44.057037547391246,
+     "unnecessary_deferral": 28.763934723970245
+    },
+    "two": {
+     "false_admission": 5.172717665084449,
+     "coverage": 11.958174840855119,
+     "miss_rate": 10.521594660092637,
+     "false_alarm_rate": 86.57445051732884,
+     "unnecessary_deferral": 42.29758430735309
+    },
+    "adv_offset": {
+     "false_admission": 27.753847087953194,
+     "coverage": 73.00412868966511,
+     "miss_rate": 61.82512461533589,
+     "false_alarm_rate": 20.358342471275396,
+     "unnecessary_deferral": 11.204620410145925
+    },
+    "shift_unstable": {
+     "false_admission": 2.324134630278337,
+     "coverage": 47.249143240767815,
+     "miss_rate": 17.196527610320715,
+     "false_alarm_rate": 48.81447039828299,
+     "unnecessary_deferral": 42.63516629248101
+    },
+    "novel_severity": {
+     "false_admission": 26.940768851934582,
+     "coverage": 69.98844492634448,
+     "miss_rate": 65.5031969647938,
+     "false_alarm_rate": 26.52563861303613,
+     "unnecessary_deferral": 15.611306028580099
+    }
+   },
+   "held_out": {
+    "false_admission": 10.588109532502914,
+    "coverage": 38.23474349619424,
+    "miss_rate": 26.629665663400974,
+    "false_alarm_rate": 58.16556445205962,
+    "unnecessary_deferral": 37.33873622090169
+   }
+  },
+  "C1": {
+   "families": {
+    "clean": {
+     "false_admission": 2.5472991335114243,
+     "coverage": 72.74337217066571,
+     "miss_rate": 21.966906567816473,
+     "false_alarm_rate": 19.665504768053786,
+     "unnecessary_deferral": 17.183875456072116
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 80.4015722856184
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 61.002174329024804
+    },
+    "offset": {
+     "false_admission": 6.055197464240678,
+     "coverage": 19.530937818707482,
+     "miss_rate": 16.95291814523174,
+     "false_alarm_rate": 80.47306292795999,
+     "unnecessary_deferral": 46.59062089733649
+    },
+    "gain": {
+     "false_admission": 8.910826107407077,
+     "coverage": 58.260886890208916,
+     "miss_rate": 32.2776730835884,
+     "false_alarm_rate": 36.68766649481927,
+     "unnecessary_deferral": 23.39329773653168
+    },
+    "time_shift": {
+     "false_admission": 23.59408836190427,
+     "coverage": 80.30606971720324,
+     "miss_rate": 56.02947438624434,
+     "false_alarm_rate": 16.67512610290136,
+     "unnecessary_deferral": 12.475026850272794
+    },
+    "spike": {
+     "false_admission": 0.40529698856890944,
+     "coverage": 7.512479537278417,
+     "miss_rate": 2.515562161784545,
+     "false_alarm_rate": 91.25584578696541,
+     "unnecessary_deferral": 53.55626209956613
+    },
+    "drift": {
+     "false_admission": 15.87180262510895,
+     "coverage": 55.11638566845273,
+     "miss_rate": 39.51546618421528,
+     "false_alarm_rate": 40.389976994723526,
+     "unnecessary_deferral": 26.78095141427724
+    },
+    "two": {
+     "false_admission": 6.666696745097357,
+     "coverage": 13.975905607686347,
+     "miss_rate": 13.544687883690997,
+     "false_alarm_rate": 85.56167033481823,
+     "unnecessary_deferral": 41.773832620534776
+    },
+    "adv_offset": {
+     "false_admission": 33.94894151578756,
+     "coverage": 82.98964015368037,
+     "miss_rate": 75.22143140995286,
+     "false_alarm_rate": 11.776598639364115,
+     "unnecessary_deferral": 7.414203373965045
+    },
+    "shift_unstable": {
+     "false_admission": 2.324134630278337,
+     "coverage": 48.40807178185004,
+     "miss_rate": 17.196527610320715,
+     "false_alarm_rate": 47.549299587151964,
+     "unnecessary_deferral": 41.476237751398784
+    },
+    "novel_severity": {
+     "false_admission": 27.903613083448903,
+     "coverage": 73.35845096157233,
+     "miss_rate": 68.07803263988275,
+     "false_alarm_rate": 22.646328268208542,
+     "unnecessary_deferral": 13.204144224866571
+    }
+   },
+   "held_out": {
+    "false_admission": 12.713193622186457,
+    "coverage": 41.52126971960451,
+    "miss_rate": 30.941247563955983,
+    "false_alarm_rate": 55.87014836666093,
+    "unnecessary_deferral": 36.177294087174964
+   }
+  },
+  "C2+A3": {
+   "families": {
+    "clean": {
+     "false_admission": 2.569325565229486,
+     "coverage": 72.00442781001433,
+     "miss_rate": 22.142345164307702,
+     "false_alarm_rate": 20.551316080502318,
+     "unnecessary_deferral": 17.944846248441554
+    },
+    "dropout": {
+     "false_admission": 1.3938609978622492,
+     "coverage": 19.267608463332007,
+     "miss_rate": 8.67477124093351,
+     "false_alarm_rate": 78.97733153574586,
+     "unnecessary_deferral": 62.527824820148645
+    },
+    "stuck": {
+     "false_admission": 8.346060036923296,
+     "coverage": 38.223176920128765,
+     "miss_rate": 23.164654831052253,
+     "false_alarm_rate": 58.761770925390685,
+     "unnecessary_deferral": 31.125057445819344
+    },
+    "offset": {
+     "false_admission": 3.8503175565612446,
+     "coverage": 21.27817416420309,
+     "miss_rate": 15.91658215795773,
+     "false_alarm_rate": 77.37850466281303,
+     "unnecessary_deferral": 42.63850464416145
+    },
+    "gain": {
+     "false_admission": 1.3755052218158696,
+     "coverage": 24.903236245234133,
+     "miss_rate": 9.284153138843354,
+     "false_alarm_rate": 72.36803681108452,
+     "unnecessary_deferral": 49.21562749591525
+    },
+    "time_shift": {
+     "false_admission": 5.896080725881054,
+     "coverage": 48.05185159149583,
+     "miss_rate": 22.362649788880066,
+     "false_alarm_rate": 46.893156315078095,
+     "unnecessary_deferral": 27.03123733995698
+    },
+    "spike": {
+     "false_admission": 24.104047533967236,
+     "coverage": 71.91205160674167,
+     "miss_rate": 55.81853914601852,
+     "false_alarm_rate": 20.469887980093315,
+     "unnecessary_deferral": 12.855440575501216
+    },
+    "drift": {
+     "false_admission": 3.363573781027602,
+     "coverage": 25.32947739136356,
+     "miss_rate": 13.820639254174015,
+     "false_alarm_rate": 70.66977084967318,
+     "unnecessary_deferral": 44.05963084728506
+    },
+    "two": {
+     "false_admission": 0.03121361454162238,
+     "coverage": 1.0983661830047784,
+     "miss_rate": 0.06535670375186171,
+     "false_alarm_rate": 97.91486666185293,
+     "unnecessary_deferral": 48.01588891466061
+    },
+    "adv_offset": {
+     "false_admission": 1.5328402923996383,
+     "coverage": 2.1917510167583405,
+     "miss_rate": 2.5115702154367416,
+     "false_alarm_rate": 98.34058212775032,
+     "unnecessary_deferral": 55.79599128749914
+    },
+    "shift_unstable": {
+     "false_admission": 2.2960447426378874,
+     "coverage": 46.6793955197587,
+     "miss_rate": 17.04268145647456,
+     "false_alarm_rate": 49.48447750151016,
+     "unnecessary_deferral": 43.17682412584968
+    },
+    "novel_severity": {
+     "false_admission": 26.750284301372783,
+     "coverage": 69.76372582522089,
+     "miss_rate": 65.0605750025433,
+     "false_alarm_rate": 26.600047863915968,
+     "unnecessary_deferral": 15.645540579141898
+    }
+   },
+   "held_out": {
+    "false_admission": 3.1341620957787617,
+    "coverage": 22.723638258759628,
+    "miss_rate": 11.411970739010258,
+    "false_alarm_rate": 74.84650217522508,
+    "unnecessary_deferral": 45.39589402161214
+   }
+  },
+  "C2": {
+   "families": {
+    "clean": {
+     "false_admission": 2.569325565229486,
+     "coverage": 73.06653945859071,
+     "miss_rate": 22.142345164307702,
+     "false_alarm_rate": 19.32218359056591,
+     "unnecessary_deferral": 16.88273459986518
+    },
+    "dropout": {
+     "false_admission": 1.4954412427534536,
+     "coverage": 20.494599407458544,
+     "miss_rate": 9.411658771591181,
+     "false_alarm_rate": 77.65770038092566,
+     "unnecessary_deferral": 61.40241412091331
+    },
+    "stuck": {
+     "false_admission": 9.966729963102782,
+     "coverage": 40.9586812073055,
+     "miss_rate": 26.031008617632022,
+     "false_alarm_rate": 56.37591175064199,
+     "unnecessary_deferral": 30.010223084822083
+    },
+    "offset": {
+     "false_admission": 3.853506332071449,
+     "coverage": 22.10058579019451,
+     "miss_rate": 15.927445819011504,
+     "false_alarm_rate": 76.34712393107564,
+     "unnecessary_deferral": 41.81928179368024
+    },
+    "gain": {
+     "false_admission": 1.3755052218158696,
+     "coverage": 25.28652778466635,
+     "miss_rate": 9.284153138843354,
+     "false_alarm_rate": 71.92891731454313,
+     "unnecessary_deferral": 48.83233595648303
+    },
+    "time_shift": {
+     "false_admission": 8.961592978525799,
+     "coverage": 52.22180670823323,
+     "miss_rate": 28.260670026502744,
+     "false_alarm_rate": 45.076566396722455,
+     "unnecessary_deferral": 25.926794475864323
+    },
+    "spike": {
+     "false_admission": 31.7127931567213,
+     "coverage": 81.4123269767993,
+     "miss_rate": 69.61737679894107,
+     "false_alarm_rate": 16.48972643278674,
+     "unnecessary_deferral": 10.963910828197635
+    },
+    "drift": {
+     "false_admission": 3.3736143357110135,
+     "coverage": 26.085797849161107,
+     "miss_rate": 13.84609275289371,
+     "false_alarm_rate": 69.70999788253609,
+     "unnecessary_deferral": 43.31335094417093
+    },
+    "two": {
+     "false_admission": 0.03121361454162238,
+     "coverage": 1.0983661830047784,
+     "miss_rate": 0.06535670375186171,
+     "false_alarm_rate": 97.91486666185293,
+     "unnecessary_deferral": 48.01588891466061
+    },
+    "adv_offset": {
+     "false_admission": 1.5726999862771893,
+     "coverage": 2.2316107106358913,
+     "miss_rate": 2.57662355917861,
+     "false_alarm_rate": 98.34058212775032,
+     "unnecessary_deferral": 55.79599128749914
+    },
+    "shift_unstable": {
+     "false_admission": 2.2960447426378874,
+     "coverage": 47.86977060172142,
+     "miss_rate": 17.04268145647456,
+     "false_alarm_rate": 48.182062742520664,
+     "unnecessary_deferral": 41.98644904388695
+    },
+    "novel_severity": {
+     "false_admission": 27.713128532887104,
+     "coverage": 73.13373186044873,
+     "miss_rate": 67.63541067763225,
+     "false_alarm_rate": 22.72073751908838,
+     "unnecessary_deferral": 13.238378775428368
+    }
+   },
+   "held_out": {
+    "false_admission": 3.8252567632468186,
+    "coverage": 24.053912835780775,
+    "miss_rate": 12.78222336719907,
+    "false_alarm_rate": 73.85779178785323,
+    "unnecessary_deferral": 44.75671411205906
+   }
+  },
+  "A3": {
+   "families": {
+    "clean": {
+     "false_admission": 2.569325565229486,
+     "coverage": 72.05570986129638,
+     "miss_rate": 22.142345164307702,
+     "false_alarm_rate": 20.491614587965007,
+     "unnecessary_deferral": 17.893564197159503
+    },
+    "dropout": {
+     "false_admission": 6.652903816294993,
+     "coverage": 65.40083403927618,
+     "miss_rate": 32.79895008216067,
+     "false_alarm_rate": 26.886480078464363,
+     "unnecessary_deferral": 21.653642062637203
+    },
+    "stuck": {
+     "false_admission": 24.46625973573028,
+     "coverage": 73.22073203902458,
+     "miss_rate": 53.9026943526808,
+     "false_alarm_rate": 19.868730599883783,
+     "unnecessary_deferral": 12.247702025730508
+    },
+    "offset": {
+     "false_admission": 28.151748948179133,
+     "coverage": 77.36440039292607,
+     "miss_rate": 65.95604194440622,
+     "false_alarm_rate": 17.961941585561096,
+     "unnecessary_deferral": 10.85370980705636
+    },
+    "gain": {
+     "false_admission": 16.524022737147618,
+     "coverage": 75.80722268733923,
+     "miss_rate": 48.02236648048245,
+     "false_alarm_rate": 17.643965315643356,
+     "unnecessary_deferral": 13.46015856914191
+    },
+    "time_shift": {
+     "false_admission": 19.086308102838572,
+     "coverage": 74.97395349024288,
+     "miss_rate": 47.58734563136648,
+     "false_alarm_rate": 18.17299505372049,
+     "unnecessary_deferral": 13.299362818167463
+    },
+    "spike": {
+     "false_admission": 24.614999922167858,
+     "coverage": 73.58498341193238,
+     "miss_rate": 56.98642957226927,
+     "false_alarm_rate": 18.393385088313806,
+     "unnecessary_deferral": 11.69346115851113
+    },
+    "drift": {
+     "false_admission": 21.417620008416538,
+     "coverage": 74.99794123624267,
+     "miss_rate": 55.93866826147002,
+     "false_alarm_rate": 18.731858657302176,
+     "unnecessary_deferral": 12.445213229794891
+    },
+    "two": {
+     "false_admission": 34.69898037148509,
+     "coverage": 73.15359551178194,
+     "miss_rate": 65.21364131647309,
+     "false_alarm_rate": 21.001870546900825,
+     "unnecessary_deferral": 10.628426342826916
+    },
+    "adv_offset": {
+     "false_admission": 27.87184582929995,
+     "coverage": 73.44465732402635,
+     "miss_rate": 62.137744854970045,
+     "false_alarm_rate": 19.8330347958605,
+     "unnecessary_deferral": 10.882090517131449
+    },
+    "shift_unstable": {
+     "false_admission": 2.57837191841393,
+     "coverage": 48.15816146910168,
+     "miss_rate": 19.26549312756209,
+     "false_alarm_rate": 48.05960574494858,
+     "unnecessary_deferral": 41.98038535228274
+    },
+    "novel_severity": {
+     "false_admission": 27.287503402496377,
+     "coverage": 70.76003902746808,
+     "miss_rate": 66.3341684416074,
+     "false_alarm_rate": 25.79763459091446,
+     "unnecessary_deferral": 15.186446478018302
+    }
+   },
+   "held_out": {
+    "false_admission": 21.531134371601862,
+    "coverage": 72.99984804684769,
+    "miss_rate": 52.22877299708622,
+    "false_alarm_rate": 20.305562149682213,
+    "unnecessary_deferral": 13.516656509347191
+   }
+  },
+  "none": {
+   "families": {
+    "clean": {
+     "false_admission": 2.569325565229486,
+     "coverage": 73.11782150987275,
+     "miss_rate": 22.142345164307702,
+     "false_alarm_rate": 19.262482098028595,
+     "unnecessary_deferral": 16.83145254858313
+    },
+    "dropout": {
+     "false_admission": 7.411499461391117,
+     "coverage": 68.77794806771766,
+     "miss_rate": 36.218879938890574,
+     "false_alarm_rate": 23.686634321188972,
+     "unnecessary_deferral": 19.035123679291853
+    },
+    "stuck": {
+     "false_admission": 32.98510860338543,
+     "coverage": 84.71343582850984,
+     "miss_rate": 69.84401119062359,
+     "false_alarm_rate": 13.55061815626262,
+     "unnecessary_deferral": 9.273847103900374
+    },
+    "offset": {
+     "false_admission": 34.77001826454862,
+     "coverage": 86.82776069874927,
+     "miss_rate": 77.98288122150349,
+     "false_alarm_rate": 12.10897626627016,
+     "unnecessary_deferral": 8.008618817602638
+    },
+    "gain": {
+     "false_admission": 17.98844497400903,
+     "coverage": 78.2573404502393,
+     "miss_rate": 50.64699196151006,
+     "false_alarm_rate": 16.118613225063232,
+     "unnecessary_deferral": 12.474463043103254
+    },
+    "time_shift": {
+     "false_admission": 23.81877199256788,
+     "coverage": 80.97994269535587,
+     "miss_rate": 56.66359477782206,
+     "false_alarm_rate": 16.00804236428433,
+     "unnecessary_deferral": 12.025837502783764
+    },
+    "spike": {
+     "false_admission": 32.773891237185246,
+     "coverage": 83.71820424007056,
+     "miss_rate": 72.04968683360943,
+     "false_alarm_rate": 14.262575791988697,
+     "unnecessary_deferral": 9.719131645390329
+    },
+    "drift": {
+     "false_admission": 26.01712138034959,
+     "coverage": 82.17339970411042,
+     "miss_rate": 65.51252565500695,
+     "false_alarm_rate": 13.89110967512215,
+     "unnecessary_deferral": 9.869256133860187
+    },
+    "two": {
+     "false_admission": 45.905598006187326,
+     "coverage": 89.85351847226204,
+     "miss_rate": 88.39983671017632,
+     "false_alarm_rate": 9.61857238789792,
+     "unnecessary_deferral": 5.135121017049039
+    },
+    "adv_offset": {
+     "false_admission": 34.11413975367302,
+     "coverage": 83.4773682845803,
+     "miss_rate": 75.64712810953688,
+     "false_alarm_rate": 11.251290963949218,
+     "unnecessary_deferral": 7.091673480950571
+    },
+    "shift_unstable": {
+     "false_admission": 2.57837191841393,
+     "coverage": 49.6027738392,
+     "miss_rate": 19.26549312756209,
+     "false_alarm_rate": 46.46733591349531,
+     "unnecessary_deferral": 40.53577298218441
+    },
+    "novel_severity": {
+     "false_admission": 28.2503476340107,
+     "coverage": 74.13004506269593,
+     "miss_rate": 68.90900411669635,
+     "false_alarm_rate": 21.918324246086875,
+     "unnecessary_deferral": 12.779284674304773
+    }
+   },
+   "held_out": {
+    "false_admission": 26.891526310223345,
+    "coverage": 81.1761362146822,
+    "miss_rate": 63.2761383347952,
+    "false_alarm_rate": 14.874983013395491,
+    "unnecessary_deferral": 10.70076028013415
+   }
+  }
+ },
+ "hgb": {
+  "C1+C2+A3+R": {
+   "families": {
+    "clean": {
+     "false_admission": 5.555972649192915,
+     "coverage": 85.15584905413334,
+     "miss_rate": 42.44773361710439,
+     "false_alarm_rate": 9.06216765874713,
+     "unnecessary_deferral": 7.910723146747548
+    },
+    "dropout": {
+     "false_admission": 5.77643843596768,
+     "coverage": 82.75719416573959,
+     "miss_rate": 42.68109854591147,
+     "false_alarm_rate": 11.67187060860781,
+     "unnecessary_deferral": 10.119280269359988
+    },
+    "stuck": {
+     "false_admission": 5.136987464610889,
+     "coverage": 72.18384040018094,
+     "miss_rate": 37.59016333342831,
+     "false_alarm_rate": 22.937669093150912,
+     "unnecessary_deferral": 18.824365530721963
+    },
+    "offset": {
+     "false_admission": 5.344019544465222,
+     "coverage": 74.20141415367627,
+     "miss_rate": 38.19922129342082,
+     "false_alarm_rate": 20.58709154844629,
+     "unnecessary_deferral": 17.223925601128958
+    },
+    "gain": {
+     "false_admission": 5.018721611094235,
+     "coverage": 51.48338840996493,
+     "miss_rate": 31.367499256275433,
+     "false_alarm_rate": 45.29739063443045,
+     "unnecessary_deferral": 37.191015753922066
+    },
+    "time_shift": {
+     "false_admission": 5.679961618320508,
+     "coverage": 60.592519001687016,
+     "miss_rate": 33.385700919352644,
+     "false_alarm_rate": 34.767954572731256,
+     "unnecessary_deferral": 29.07176744947913
+    },
+    "spike": {
+     "false_admission": 5.735635967155758,
+     "coverage": 82.46859893346752,
+     "miss_rate": 42.56414085483746,
+     "false_alarm_rate": 11.99726111920922,
+     "unnecessary_deferral": 10.401331482226563
+    },
+    "drift": {
+     "false_admission": 4.300656030288297,
+     "coverage": 50.22079320425853,
+     "miss_rate": 27.401090294850196,
+     "false_alarm_rate": 45.72865232756638,
+     "unnecessary_deferral": 37.0743539129673
+    },
+    "two": {
+     "false_admission": 0.9854654653649858,
+     "coverage": 11.160961652126774,
+     "miss_rate": 3.9455940686909576,
+     "false_alarm_rate": 86.81764026856811,
+     "unnecessary_deferral": 65.01160749649412
+    },
+    "adv_offset": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 68.24932464843849
+    },
+    "shift_unstable": {
+     "false_admission": 4.597166920575395,
+     "coverage": 73.29590213929092,
+     "miss_rate": 40.231966430986986,
+     "false_alarm_rate": 22.402561529806814,
+     "unnecessary_deferral": 19.884463634730878
+    },
+    "novel_severity": {
+     "false_admission": 27.75972159620697,
+     "coverage": 77.62432795555858,
+     "miss_rate": 69.04644921195049,
+     "false_alarm_rate": 16.887708803690185,
+     "unnecessary_deferral": 9.846802721445545
+    }
+   },
+   "held_out": {
+    "false_admission": 3.8426043750923706,
+    "coverage": 46.914099547708254,
+    "miss_rate": 25.195878059787,
+    "false_alarm_rate": 49.603025357864986,
+    "unnecessary_deferral": 37.93453072305472
+   }
+  },
+  "C1+C2+R": {
+   "families": {
+    "clean": {
+     "false_admission": 6.0550357003393,
+     "coverage": 86.96508921010577,
+     "miss_rate": 47.328455731869056,
+     "false_alarm_rate": 7.5727016707242685,
+     "unnecessary_deferral": 6.600546041921501
+    },
+    "dropout": {
+     "false_admission": 6.499719754973997,
+     "coverage": 86.83610864337662,
+     "miss_rate": 49.429605378424455,
+     "false_alarm_rate": 7.822519592219526,
+     "unnecessary_deferral": 6.763647110729268
+    },
+    "stuck": {
+     "false_admission": 5.830375653525663,
+     "coverage": 76.05711160676852,
+     "miss_rate": 43.678304977478675,
+     "false_alarm_rate": 19.287500428529466,
+     "unnecessary_deferral": 15.644482513049168
+    },
+    "offset": {
+     "false_admission": 5.979338708049065,
+     "coverage": 77.87422933298375,
+     "miss_rate": 44.02694431240856,
+     "false_alarm_rate": 17.090505561708575,
+     "unnecessary_deferral": 14.186429585405316
+    },
+    "gain": {
+     "false_admission": 5.300658426758166,
+     "coverage": 52.65308903105675,
+     "miss_rate": 34.02956304007925,
+     "false_alarm_rate": 44.272161419001655,
+     "unnecessary_deferral": 36.30325194849417
+    },
+    "time_shift": {
+     "false_admission": 6.001358695669966,
+     "coverage": 61.752775681949295,
+     "miss_rate": 36.134566101636096,
+     "false_alarm_rate": 33.771384568191124,
+     "unnecessary_deferral": 28.232907846566306
+    },
+    "spike": {
+     "false_admission": 6.427082021191889,
+     "coverage": 86.46181816718564,
+     "miss_rate": 49.03236766743094,
+     "false_alarm_rate": 8.207691804434502,
+     "unnecessary_deferral": 7.099558302544572
+    },
+    "drift": {
+     "false_admission": 4.637889589734949,
+     "coverage": 52.299877901275785,
+     "miss_rate": 30.176250970466715,
+     "false_alarm_rate": 43.649181841277255,
+     "unnecessary_deferral": 35.3325027753967
+    },
+    "two": {
+     "false_admission": 1.2442591156037621,
+     "coverage": 12.658507272409693,
+     "miss_rate": 5.1665811390157765,
+     "false_alarm_rate": 85.25568686941885,
+     "unnecessary_deferral": 63.77285552644997
+    },
+    "adv_offset": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 68.24932464843849
+    },
+    "shift_unstable": {
+     "false_admission": 4.597166920575395,
+     "coverage": 74.56983009661977,
+     "miss_rate": 40.231966430986986,
+     "false_alarm_rate": 21.090998490851224,
+     "unnecessary_deferral": 18.610535677402037
+    },
+    "novel_severity": {
+     "false_admission": 28.60241822542045,
+     "coverage": 78.77471689246438,
+     "miss_rate": 71.39019921195049,
+     "false_alarm_rate": 16.384564149602134,
+     "unnecessary_deferral": 9.539110413753237
+    }
+   },
+   "held_out": {
+    "false_admission": 4.216323033752357,
+    "coverage": 48.89392430526238,
+    "miss_rate": 28.373553086728712,
+    "false_alarm_rate": 47.72263353123399,
+    "unnecessary_deferral": 36.32842462416058
+   }
+  },
+  "C1+C2+A3": {
+   "families": {
+    "clean": {
+     "false_admission": 5.511919785756791,
+     "coverage": 84.75937328320822,
+     "miss_rate": 42.18283295485274,
+     "false_alarm_rate": 9.484888926910934,
+     "unnecessary_deferral": 8.263146054236536
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.78458339527744
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.49751829897467
+    },
+    "offset": {
+     "false_admission": 1.0790176172601622,
+     "coverage": 13.028941096707419,
+     "miss_rate": 7.667043122406434,
+     "false_alarm_rate": 86.30337787909063,
+     "unnecessary_deferral": 69.44294279066787
+    },
+    "gain": {
+     "false_admission": 3.8450462198714206,
+     "coverage": 33.55710956140558,
+     "miss_rate": 22.545600573321426,
+     "false_alarm_rate": 64.75172334432371,
+     "unnecessary_deferral": 51.89211232223812
+    },
+    "time_shift": {
+     "false_admission": 5.625826057793349,
+     "coverage": 60.20782202816836,
+     "miss_rate": 33.02669648387763,
+     "false_alarm_rate": 35.16910966050504,
+     "unnecessary_deferral": 29.402328862470625
+    },
+    "spike": {
+     "false_admission": 0.48571944474697587,
+     "coverage": 8.529863265585098,
+     "miss_rate": 3.8418802762541238,
+     "false_alarm_rate": 90.85720137792372,
+     "unnecessary_deferral": 77.13524349232466
+    },
+    "drift": {
+     "false_admission": 2.7131410463855254,
+     "coverage": 25.409702359849298,
+     "miss_rate": 15.257255355741611,
+     "false_alarm_rate": 73.10429129862699,
+     "unnecessary_deferral": 59.25038873173764
+    },
+    "two": {
+     "false_admission": 0.3300165762141264,
+     "coverage": 1.76266102531698,
+     "miss_rate": 1.0232852454445118,
+     "false_alarm_rate": 97.93088821099147,
+     "unnecessary_deferral": 73.66133427548753
+    },
+    "adv_offset": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 68.24932464843849
+    },
+    "shift_unstable": {
+     "false_admission": 4.597166920575395,
+     "coverage": 73.17011597576891,
+     "miss_rate": 40.231966430986986,
+     "false_alarm_rate": 22.548016075261362,
+     "unnecessary_deferral": 20.010249798252893
+    },
+    "novel_severity": {
+     "false_admission": 27.68159659620697,
+     "coverage": 77.38995295555858,
+     "miss_rate": 68.869458061508,
+     "false_alarm_rate": 17.167429083410465,
+     "unnecessary_deferral": 10.003052721445545
+    }
+   },
+   "held_out": {
+    "false_admission": 1.7877185571806318,
+    "coverage": 17.276756424962887,
+    "miss_rate": 10.264691094055026,
+    "false_alarm_rate": 81.56514464492103,
+    "unnecessary_deferral": 63.6767986478035
+   }
+  },
+  "C1+C2": {
+   "families": {
+    "clean": {
+     "false_admission": 6.010982836903176,
+     "coverage": 86.56861343918065,
+     "miss_rate": 47.06355506961741,
+     "false_alarm_rate": 7.995422938888072,
+     "unnecessary_deferral": 6.952968949410487
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.78458339527744
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.49751829897467
+    },
+    "offset": {
+     "false_admission": 1.1319276701702148,
+     "coverage": 13.359160677766905,
+     "miss_rate": 8.152218324562767,
+     "false_alarm_rate": 85.98271144303851,
+     "unnecessary_deferral": 69.16563326251844
+    },
+    "gain": {
+     "false_admission": 3.981008783909381,
+     "coverage": 34.246215044824524,
+     "miss_rate": 23.859941912694058,
+     "false_alarm_rate": 64.10773660464152,
+     "unnecessary_deferral": 51.33896940285714
+    },
+    "time_shift": {
+     "false_admission": 5.947223135142806,
+     "coverage": 61.36807870843064,
+     "miss_rate": 35.77556166616108,
+     "false_alarm_rate": 34.17253965596491,
+     "unnecessary_deferral": 28.563469259557806
+    },
+    "spike": {
+     "false_admission": 0.5332492591418696,
+     "coverage": 8.708425043304533,
+     "miss_rate": 4.30790803140093,
+     "false_alarm_rate": 90.70840601478908,
+     "unnecessary_deferral": 77.00421152900013
+    },
+    "drift": {
+     "false_admission": 2.7814963205939742,
+     "coverage": 26.340703802124168,
+     "miss_rate": 15.898429992535775,
+     "false_alarm_rate": 72.09176376737962,
+     "unnecessary_deferral": 58.387742563671225
+    },
+    "two": {
+     "false_admission": 0.3300165762141264,
+     "coverage": 1.76266102531698,
+     "miss_rate": 1.0232852454445118,
+     "false_alarm_rate": 97.93088821099147,
+     "unnecessary_deferral": 73.66133427548753
+    },
+    "adv_offset": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 68.24932464843849
+    },
+    "shift_unstable": {
+     "false_admission": 4.597166920575395,
+     "coverage": 74.44404393309776,
+     "miss_rate": 40.231966430986986,
+     "false_alarm_rate": 21.236453036305768,
+     "unnecessary_deferral": 18.736321840924052
+    },
+    "novel_severity": {
+     "false_admission": 28.52429322542045,
+     "coverage": 78.54034189246438,
+     "miss_rate": 71.213208061508,
+     "false_alarm_rate": 16.664284429322414,
+     "unnecessary_deferral": 9.695360413753237
+    }
+   },
+   "held_out": {
+    "false_admission": 1.8628206879800413,
+    "coverage": 17.67395122581376,
+    "miss_rate": 10.936745545262204,
+    "false_alarm_rate": 81.18613260556822,
+    "unnecessary_deferral": 63.35470597775204
+   }
+  },
+  "C1+A3": {
+   "families": {
+    "clean": {
+     "false_admission": 5.511919785756791,
+     "coverage": 84.8362963601313,
+     "miss_rate": 42.18283295485274,
+     "false_alarm_rate": 9.39691238732149,
+     "unnecessary_deferral": 8.18622297731346
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.78458339527744
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.49751829897467
+    },
+    "offset": {
+     "false_admission": 2.1479599755982948,
+     "coverage": 20.845466229196784,
+     "miss_rate": 12.875931169000722,
+     "false_alarm_rate": 77.71288405335424,
+     "unnecessary_deferral": 62.69536001651664
+    },
+    "gain": {
+     "false_admission": 6.4819295710844305,
+     "coverage": 63.80018803832934,
+     "miss_rate": 36.21479210761174,
+     "false_alarm_rate": 30.98743313036207,
+     "unnecessary_deferral": 24.28591719652737
+    },
+    "time_shift": {
+     "false_admission": 7.415548061513242,
+     "coverage": 81.50711005252205,
+     "miss_rate": 43.16714103624231,
+     "false_alarm_rate": 11.892960065381391,
+     "unnecessary_deferral": 9.892762841836813
+    },
+    "spike": {
+     "false_admission": 0.48571944474697587,
+     "coverage": 8.540852276574107,
+     "miss_rate": 3.8418802762541238,
+     "false_alarm_rate": 90.8446333008395,
+     "unnecessary_deferral": 77.12425448133565
+    },
+    "drift": {
+     "false_admission": 6.369056264920807,
+     "coverage": 56.00960638987776,
+     "miss_rate": 31.877761863885535,
+     "false_alarm_rate": 39.33290641375012,
+     "unnecessary_deferral": 32.30639992024445
+    },
+    "two": {
+     "false_admission": 2.64628039444941,
+     "coverage": 12.842215978016267,
+     "miss_rate": 8.922168140445827,
+     "false_alarm_rate": 85.53548926069479,
+     "unnecessary_deferral": 64.89804314102352
+    },
+    "adv_offset": {
+     "false_admission": 19.78874750687975,
+     "coverage": 80.08564972607236,
+     "miss_rate": 63.11209718026183,
+     "false_alarm_rate": 11.724886386759819,
+     "unnecessary_deferral": 7.952422429245878
+    },
+    "shift_unstable": {
+     "false_admission": 4.906155684620339,
+     "coverage": 74.51843058251049,
+     "miss_rate": 42.32720452622508,
+     "false_alarm_rate": 21.328905696348677,
+     "unnecessary_deferral": 18.970923955556263
+    },
+    "novel_severity": {
+     "false_admission": 27.737776371487872,
+     "coverage": 77.63661728140127,
+     "miss_rate": 69.025708061508,
+     "false_alarm_rate": 16.852130347059095,
+     "unnecessary_deferral": 9.812568170883747
+    }
+   },
+   "held_out": {
+    "false_admission": 6.100223114121092,
+    "coverage": 42.03496716925968,
+    "miss_rate": 26.18485147549246,
+    "false_alarm_rate": 54.21052503670688,
+    "unnecessary_deferral": 43.23109246044716
+   }
+  },
+  "C1": {
+   "families": {
+    "clean": {
+     "false_admission": 6.010982836903176,
+     "coverage": 86.64553651610373,
+     "miss_rate": 47.06355506961741,
+     "false_alarm_rate": 7.90744639929863,
+     "unnecessary_deferral": 6.87604587248741
+    },
+    "dropout": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.78458339527744
+    },
+    "stuck": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 81.49751829897467
+    },
+    "offset": {
+     "false_admission": 2.2008700285083473,
+     "coverage": 21.33135222972637,
+     "miss_rate": 13.361106371157055,
+     "false_alarm_rate": 77.20019836381375,
+     "unnecessary_deferral": 62.2623840688971
+    },
+    "gain": {
+     "false_admission": 6.832721122272806,
+     "coverage": 65.09444835044606,
+     "miss_rate": 38.74988845259027,
+     "false_alarm_rate": 29.867903382488684,
+     "unnecessary_deferral": 23.34244843559903
+    },
+    "time_shift": {
+     "false_admission": 7.943205111987752,
+     "coverage": 83.20841171960666,
+     "miss_rate": 47.56320316577683,
+     "false_alarm_rate": 10.489872770580961,
+     "unnecessary_deferral": 8.719118225226717
+    },
+    "spike": {
+     "false_admission": 0.5332492591418696,
+     "coverage": 8.719414054293543,
+     "miss_rate": 4.30790803140093,
+     "false_alarm_rate": 90.69583793770487,
+     "unnecessary_deferral": 76.99322251801111
+    },
+    "drift": {
+     "false_admission": 6.631415066466117,
+     "coverage": 57.47083942574847,
+     "miss_rate": 33.58610141656927,
+     "false_alarm_rate": 37.9031688691335,
+     "unnecessary_deferral": 31.10752568591905
+    },
+    "two": {
+     "false_admission": 2.7182968553547595,
+     "coverage": 13.04557562921803,
+     "miss_rate": 9.174875721673263,
+     "false_alarm_rate": 85.35076933209272,
+     "unnecessary_deferral": 64.76669995072712
+    },
+    "adv_offset": {
+     "false_admission": 21.743480017167816,
+     "coverage": 84.08663435077887,
+     "miss_rate": 68.85227844914401,
+     "false_alarm_rate": 8.804178254086686,
+     "unnecessary_deferral": 5.906170314827438
+    },
+    "shift_unstable": {
+     "false_admission": 4.906155684620339,
+     "coverage": 75.79235853983934,
+     "miss_rate": 42.32720452622508,
+     "false_alarm_rate": 20.017342657393083,
+     "unnecessary_deferral": 17.696995998227422
+    },
+    "novel_severity": {
+     "false_admission": 28.580473000701353,
+     "coverage": 78.78700621830707,
+     "miss_rate": 71.369458061508,
+     "false_alarm_rate": 16.34898569297105,
+     "unnecessary_deferral": 9.50487586319144
+    }
+   },
+   "held_out": {
+    "false_admission": 6.5527311676070354,
+    "coverage": 43.27227278225687,
+    "miss_rate": 28.275192457964806,
+    "false_alarm_rate": 53.202270372626074,
+    "unnecessary_deferral": 42.446294900935925
+   }
+  },
+  "C2+A3": {
+   "families": {
+    "clean": {
+     "false_admission": 5.555972649192915,
+     "coverage": 85.15584905413334,
+     "miss_rate": 42.44773361710439,
+     "false_alarm_rate": 9.06216765874713,
+     "unnecessary_deferral": 7.910723146747548
+    },
+    "dropout": {
+     "false_admission": 3.7176074615429,
+     "coverage": 30.274397227104146,
+     "miss_rate": 21.57175302539673,
+     "false_alarm_rate": 69.01340899186958,
+     "unnecessary_deferral": 55.22779362971619
+    },
+    "stuck": {
+     "false_admission": 4.777408078627616,
+     "coverage": 47.45327634566931,
+     "miss_rate": 27.98379821243536,
+     "false_alarm_rate": 49.508848599968665,
+     "unnecessary_deferral": 38.821650031932975
+    },
+    "offset": {
+     "false_admission": 3.1845021321108247,
+     "coverage": 29.258452724511855,
+     "miss_rate": 18.202091510669906,
+     "false_alarm_rate": 69.09250477058404,
+     "unnecessary_deferral": 55.318915677714095
+    },
+    "gain": {
+     "false_admission": 4.197469127360407,
+     "coverage": 35.149305911311174,
+     "miss_rate": 23.812873073497542,
+     "false_alarm_rate": 62.963819069973646,
+     "unnecessary_deferral": 50.652338879821514
+    },
+    "time_shift": {
+     "false_admission": 5.701429537070522,
+     "coverage": 60.648599884565414,
+     "miss_rate": 33.4302875273733,
+     "false_alarm_rate": 34.71903378954102,
+     "unnecessary_deferral": 29.037154485350747
+    },
+    "spike": {
+     "false_admission": 5.849498038763354,
+     "coverage": 80.75128361586366,
+     "miss_rate": 40.325782527306515,
+     "false_alarm_rate": 12.064492708093917,
+     "unnecessary_deferral": 10.277601736062492
+    },
+    "drift": {
+     "false_admission": 3.7770636916247065,
+     "coverage": 34.47270337120829,
+     "miss_rate": 21.568610246717554,
+     "false_alarm_rate": 63.517646815638415,
+     "unnecessary_deferral": 51.25131036561783
+    },
+    "two": {
+     "false_admission": 2.5546861797383555,
+     "coverage": 9.350766752189227,
+     "miss_rate": 9.066711055480638,
+     "false_alarm_rate": 90.30255370624575,
+     "unnecessary_deferral": 68.29789815213952
+    },
+    "adv_offset": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 68.24932464843849
+    },
+    "shift_unstable": {
+     "false_admission": 4.597166920575395,
+     "coverage": 73.29590213929092,
+     "miss_rate": 40.231966430986986,
+     "false_alarm_rate": 22.402561529806814,
+     "unnecessary_deferral": 19.884463634730878
+    },
+    "novel_severity": {
+     "false_admission": 27.99409659620697,
+     "coverage": 77.85870295555858,
+     "miss_rate": 69.57742266327791,
+     "false_alarm_rate": 16.887708803690185,
+     "unnecessary_deferral": 9.846802721445545
+    }
+   },
+   "held_out": {
+    "false_admission": 3.5322377251377866,
+    "coverage": 31.04986421314965,
+    "miss_rate": 19.63343330584302,
+    "false_alarm_rate": 67.14647299617673,
+    "unnecessary_deferral": 51.648210027573896
+   }
+  },
+  "C2": {
+   "families": {
+    "clean": {
+     "false_admission": 6.0550357003393,
+     "coverage": 86.96508921010577,
+     "miss_rate": 47.328455731869056,
+     "false_alarm_rate": 7.5727016707242685,
+     "unnecessary_deferral": 6.600546041921501
+    },
+    "dropout": {
+     "false_admission": 3.8540686818334855,
+     "coverage": 31.59160324837053,
+     "miss_rate": 22.90798526905407,
+     "false_alarm_rate": 67.64808164729477,
+     "unnecessary_deferral": 54.04704882874039
+    },
+    "stuck": {
+     "false_admission": 4.986856827262873,
+     "coverage": 48.40560120247306,
+     "miss_rate": 30.023131876728815,
+     "false_alarm_rate": 48.62398014557581,
+     "unnecessary_deferral": 38.07877392376448
+    },
+    "offset": {
+     "false_admission": 3.3023293555928106,
+     "coverage": 30.404203319417267,
+     "miss_rate": 19.22550319385933,
+     "false_alarm_rate": 67.89193164064193,
+     "unnecessary_deferral": 54.29099230629067
+    },
+    "gain": {
+     "false_admission": 4.333431691398368,
+     "coverage": 35.83841139473012,
+     "miss_rate": 25.127214412870167,
+     "false_alarm_rate": 62.31983233029145,
+     "unnecessary_deferral": 50.099195960440525
+    },
+    "time_shift": {
+     "false_admission": 6.02282661441998,
+     "coverage": 61.80885656482769,
+     "miss_rate": 36.179152709656755,
+     "false_alarm_rate": 33.72246378500089,
+     "unnecessary_deferral": 28.198294882437924
+    },
+    "spike": {
+     "false_admission": 6.719377626400878,
+     "coverage": 82.84458247605538,
+     "miss_rate": 45.52894311378886,
+     "false_alarm_rate": 10.640578671048317,
+     "unnecessary_deferral": 9.054182463508301
+    },
+    "drift": {
+     "false_admission": 3.904207913510992,
+     "coverage": 35.51523718191244,
+     "miss_rate": 22.77000897314757,
+     "false_alarm_rate": 62.44272437350567,
+     "unnecessary_deferral": 50.335920776799966
+    },
+    "two": {
+     "false_admission": 2.5546861797383555,
+     "coverage": 9.350766752189227,
+     "miss_rate": 9.066711055480638,
+     "false_alarm_rate": 90.30255370624575,
+     "unnecessary_deferral": 68.29789815213952
+    },
+    "adv_offset": {
+     "false_admission": 0.0,
+     "coverage": 0.0,
+     "miss_rate": 0.0,
+     "false_alarm_rate": 100.0,
+     "unnecessary_deferral": 68.24932464843849
+    },
+    "shift_unstable": {
+     "false_admission": 4.597166920575395,
+     "coverage": 74.56983009661977,
+     "miss_rate": 40.231966430986986,
+     "false_alarm_rate": 21.090998490851224,
+     "unnecessary_deferral": 18.610535677402037
+    },
+    "novel_severity": {
+     "false_admission": 28.83679322542045,
+     "coverage": 79.00909189246438,
+     "miss_rate": 71.92117266327791,
+     "false_alarm_rate": 16.384564149602134,
+     "unnecessary_deferral": 9.539110413753237
+    }
+   },
+   "held_out": {
+    "false_admission": 3.665153986880579,
+    "coverage": 31.787210906357583,
+    "miss_rate": 20.867743470991144,
+    "false_alarm_rate": 66.43709085541634,
+    "unnecessary_deferral": 51.043779596108756
+   }
+  },
+  "A3": {
+   "families": {
+    "clean": {
+     "false_admission": 5.555972649192915,
+     "coverage": 85.23277213105641,
+     "miss_rate": 42.44773361710439,
+     "false_alarm_rate": 8.974191119157686,
+     "unnecessary_deferral": 7.833800069824472
+    },
+    "dropout": {
+     "false_admission": 8.730571321470315,
+     "coverage": 80.08640631099976,
+     "miss_rate": 46.65967021255728,
+     "false_alarm_rate": 12.862887473603957,
+     "unnecessary_deferral": 10.428748405747982
+    },
+    "stuck": {
+     "false_admission": 8.17533280911893,
+     "coverage": 78.9209805476264,
+     "miss_rate": 42.68226892707259,
+     "false_alarm_rate": 13.61706881224537,
+     "unnecessary_deferral": 10.751870560467205
+    },
+    "offset": {
+     "false_admission": 8.779041352883269,
+     "coverage": 80.42030482281666,
+     "miss_rate": 44.78581138866779,
+     "false_alarm_rate": 12.125487761677743,
+     "unnecessary_deferral": 9.751602800181738
+    },
+    "gain": {
+     "false_admission": 7.731491032664937,
+     "coverage": 80.39633919841967,
+     "miss_rate": 42.756821796789374,
+     "false_alarm_rate": 11.189235865917087,
+     "unnecessary_deferral": 8.939327498017555
+    },
+    "time_shift": {
+     "false_admission": 7.508720849522945,
+     "coverage": 82.07220845424614,
+     "miss_rate": 43.69855461260145,
+     "false_alarm_rate": 11.301796078645536,
+     "unnecessary_deferral": 9.42083722812244
+    },
+    "spike": {
+     "false_admission": 5.95012971675164,
+     "coverage": 82.78301258249233,
+     "miss_rate": 41.206137126472996,
+     "false_alarm_rate": 9.867234193256873,
+     "unnecessary_deferral": 8.3465044474221
+    },
+    "drift": {
+     "false_admission": 8.751073838664793,
+     "coverage": 81.06737397252854,
+     "miss_rate": 45.76563593827811,
+     "false_alarm_rate": 11.906381562450433,
+     "unnecessary_deferral": 9.630649911337656
+    },
+    "two": {
+     "false_admission": 12.949987360337825,
+     "coverage": 75.9841028443577,
+     "miss_rate": 51.16161935544948,
+     "false_alarm_rate": 15.837427728737563,
+     "unnecessary_deferral": 12.059863240570515
+    },
+    "adv_offset": {
+     "false_admission": 19.78874750687975,
+     "coverage": 80.08564972607236,
+     "miss_rate": 63.11209718026183,
+     "false_alarm_rate": 11.724886386759819,
+     "unnecessary_deferral": 7.952422429245878
+    },
+    "shift_unstable": {
+     "false_admission": 5.28751161682373,
+     "coverage": 75.53404725450707,
+     "miss_rate": 44.86241579383071,
+     "false_alarm_rate": 20.584947410245753,
+     "unnecessary_deferral": 18.336663215763064
+    },
+    "novel_severity": {
+     "false_admission": 28.106456146768767,
+     "coverage": 78.35203160724397,
+     "miss_rate": 69.88992266327791,
+     "false_alarm_rate": 16.25711133098745,
+     "unnecessary_deferral": 9.465833620321948
+    }
+   },
+   "held_out": {
+    "false_admission": 10.519417816951357,
+    "coverage": 79.80186586489295,
+    "miss_rate": 47.97666686043002,
+    "false_alarm_rate": 12.63424055833711,
+    "unnecessary_deferral": 9.883388467644176
+   }
+  },
+  "none": {
+   "families": {
+    "clean": {
+     "false_admission": 6.0550357003393,
+     "coverage": 87.04201228702884,
+     "miss_rate": 47.328455731869056,
+     "false_alarm_rate": 7.484725131134825,
+     "unnecessary_deferral": 6.523622964998424
+    },
+    "dropout": {
+     "false_admission": 10.117332061460836,
+     "coverage": 84.4329888416247,
+     "miss_rate": 53.28805579098282,
+     "false_alarm_rate": 9.255920552016363,
+     "unnecessary_deferral": 7.468926615113556
+    },
+    "stuck": {
+     "false_admission": 8.679723608648617,
+     "coverage": 80.67450444748575,
+     "miss_rate": 46.19877252735982,
+     "false_alarm_rate": 12.089757743582139,
+     "unnecessary_deferral": 9.502737460137542
+    },
+    "offset": {
+     "false_admission": 9.261360051967841,
+     "coverage": 82.70041556257979,
+     "miss_rate": 47.8886281498728,
+     "false_alarm_rate": 9.958239253346136,
+     "unnecessary_deferral": 7.953810759503176
+    },
+    "gain": {
+     "false_admission": 8.67124810833471,
+     "coverage": 82.55480098373398,
+     "miss_rate": 47.72671583282891,
+     "false_alarm_rate": 9.717543784205622,
+     "unnecessary_deferral": 7.720622788373007
+    },
+    "time_shift": {
+     "false_admission": 8.036377899997456,
+     "coverage": 83.77351012133074,
+     "miss_rate": 48.094616742135955,
+     "false_alarm_rate": 9.898708783845105,
+     "unnecessary_deferral": 8.247192611512345
+    },
+    "spike": {
+     "false_admission": 6.829326302793464,
+     "coverage": 84.90562658310117,
+     "miss_rate": 46.49530059895823,
+     "false_alarm_rate": 8.42069345085186,
+     "unnecessary_deferral": 7.103087032855085
+    },
+    "drift": {
+     "false_admission": 9.245648983537556,
+     "coverage": 83.22012441691803,
+     "miss_rate": 49.22034093346382,
+     "false_alarm_rate": 9.914852271656537,
+     "unnecessary_deferral": 7.972474611820936
+    },
+    "two": {
+     "false_admission": 13.721030557590975,
+     "coverage": 79.27612822032019,
+     "miss_rate": 54.620088039069046,
+     "false_alarm_rate": 12.613557570249327,
+     "unnecessary_deferral": 9.53888106186118
+    },
+    "adv_offset": {
+     "false_admission": 21.743480017167816,
+     "coverage": 84.08663435077887,
+     "miss_rate": 68.85227844914401,
+     "false_alarm_rate": 8.804178254086686,
+     "unnecessary_deferral": 5.906170314827438
+    },
+    "shift_unstable": {
+     "false_admission": 5.28751161682373,
+     "coverage": 76.80797521183592,
+     "miss_rate": 44.86241579383071,
+     "false_alarm_rate": 19.27338437129016,
+     "unnecessary_deferral": 17.062735258434223
+    },
+    "novel_severity": {
+     "false_admission": 28.949152775982252,
+     "coverage": 79.50242054414977,
+     "miss_rate": 72.23367266327791,
+     "false_alarm_rate": 15.753966676899399,
+     "unnecessary_deferral": 9.158141312629642
+    }
+   },
+   "held_out": {
+    "false_admission": 11.45926303381971,
+    "coverage": 82.57409876888461,
+    "miss_rate": 52.57155261642634,
+    "false_alarm_rate": 10.327788422805968,
+    "unnecessary_deferral": 8.051000780520857
+   }
+  }
+ }
+}
