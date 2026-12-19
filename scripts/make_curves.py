@@ -109,10 +109,12 @@ def main(trace: Path, out: Path | None = None) -> Path:
         ax.set_title(f"{title} (n={len(data[part]):,})", fontsize=8.5)
         ax.set_xlabel("Coverage (%)")
         ax.set_xlim(0, 100)
+        ax.set_xticks([0, 20, 40, 60, 80, 100])
     axes[0].set_ylabel("Selective risk (%)\n(wrong among acted-on)")
     axes[0].set_ylim(0, 50)
-    axes[1].legend(loc="lower right", bbox_to_anchor=(1.0, 0.22), frameon=False, fontsize=7)
+    axes[1].legend(loc="lower right", bbox_to_anchor=(1.0, 0.02), frameon=False, fontsize=7)  # empty corner
     fig.tight_layout(pad=0.4)
+    fig.subplots_adjust(wspace=0.14)  # keep the "100" and "0" tick labels of the two panels apart
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     for part in res:

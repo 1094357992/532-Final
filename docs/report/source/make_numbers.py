@@ -39,8 +39,29 @@ def pooled_ci(v, kind):
     return np.quantile(b, 0.025), np.quantile(b, 0.975)
 
 
+def seed_cluster_ci(v, kind, B=2000):
+    """Cluster bootstrap: resample the 5 seeds (shared model and test cycles) jointly for all families."""
+    rng = np.random.default_rng(0)
+    per = defaultdict(lambda: defaultdict(list))
+    for tag, res in A["results"].items():
+        if tag.startswith(kind + "/"):
+            seed = int(tag.split("/s")[1])
+            for cond, x in res.items():
+                f = cond.split(":")[0]
+                if f in HELD:
+                    per[f][seed].append(100 * x["variants"][v]["false_admission_rate"])
+    seeds = sorted({sd for f in per for sd in per[f]})
+    b = []
+    for _ in range(B):
+        pick = rng.choice(seeds, len(seeds))
+        b.append(np.mean([np.mean([y for sd in pick for y in per[f].get(sd, [])] or [np.nan]) for f in HELD]))
+    b = np.array(b)
+    b = b[np.isfinite(b)]
+    return np.quantile(b, 0.025), np.quantile(b, 0.975)
+
+
 for kind, F in [("lr", L), ("hgb", H)]:
-    for v, k in [("B0_always_act", "Bzero"), ("B1_sgr", "Bsgr"), ("B2_conformal", "Btwo"), ("B3_anomaly", "Bthree"),
+    for v, k in [("B0_always_act", "Bzero"), ("B1_confidence", "Bone"), ("B1_sgr", "Bsgr"), ("B2_conformal", "Btwo"), ("B3_anomaly", "Bthree"),
                  ("G_full", "G"), ("G_full_repair", "GR"), ("G_no_C1", "noCone"), ("G_no_C2", "noCtwo"),
                  ("G_no_A3", "noAthree"), ("G_C2_virtual", "virt")]:
         m[f"{kind}{k}HeldFA"] = f1(pooled(F, v))
@@ -52,6 +73,8 @@ for kind, F in [("lr", L), ("hgb", H)]:
     for v, k in [("G_full_repair", "GR"), ("B2_conformal", "Btwo")]:
         lo, hi = pooled_ci(v, "logreg" if kind == "lr" else "hgb")
         m[f"{kind}{k}HeldLo"], m[f"{kind}{k}HeldHi"] = f1(lo), f1(hi)
+        lo, hi = seed_cluster_ci(v, "logreg" if kind == "lr" else "hgb")
+        m[f"{kind}{k}HeldSeedLo"], m[f"{kind}{k}HeldSeedHi"] = f1(lo), f1(hi)
     m[f"{kind}Acc"] = f1(F["clean"]["B0_always_act"]["task_accuracy"][0])
 for fam, k in [("adv_offset", "adv"), ("novel_severity", "nov"), ("shift_unstable", "unst"), ("time_shift", "ts"),
                ("stuck", "stuck"), ("two", "two"), ("offset", "off"), ("spike", "spike")]:
@@ -151,10 +174,10 @@ task = [r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
 lab = {"clean": "Clean", "dropout": "Dropout", "stuck": "Stuck", "gain": "Gain +5\\%", "time_shift": "Time shift",
        "drift": "Drift", "two": "Two sensors", "adv_offset": "Adversarial", "offset": "Offset$^\\dagger$",
        "spike": "Spikes$^\\dagger$", "shift_unstable": "Unstable", "novel_severity": "Novel severity"}
-V = ["B0_always_act", "B1_sgr", "B2_conformal", "B3_anomaly", "G_full", "G_full_repair"]
-pol = [r"\setlength{\tabcolsep}{2.4pt}\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
-       r"Condition & B0 & B1-SGR & B2 & B3 & G & G+R & G+R \\",
-       r" & FA & FA/cov & FA/cov & FA/cov & FA/cov & FA/cov & UD \\", r"\midrule"]
+V = ["B0_always_act", "B1_confidence", "B1_sgr", "B2_conformal", "B3_anomaly", "G_full", "G_full_repair"]
+pol = [r"\setlength{\tabcolsep}{2.4pt}\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
+       r"Condition & B0 & B1 & B1-SGR & B2 & B3 & G & G+R & G+R \\",
+       r" & FA & FA/cov & FA/cov & FA/cov & FA/cov & FA/cov & FA/cov & UD \\", r"\midrule"]
 for k in ["clean"] + HELD + ["offset", "spike", "shift_unstable", "novel_severity"]:
     c = [lab[k], f1(L[k]["B0_always_act"]["false_admission_rate"][0])]
     for v in V[1:]:
