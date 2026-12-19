@@ -12,9 +12,10 @@ Policies are re-applied exactly from the obligation results stored in each trace
   p-value > 0.05; G = full gate without repair; G+R = HydroGate (the trace's own decision,
   using the repaired claim when repair acted).
 
-Counts are pooled over runs; shares (% of all claims) are averaged per run and then per
-fault family, as in summary.json, so the FN share equals the false-admission rate and the
-FP share the unnecessary-deferral rate. Writes confusion_matrix.json next to the trace.
+Counts are pooled over runs (absolute numbers only). Shares (% of all claims) are averaged per
+run and then per fault family, as in summary.json, so the FN share equals the false-admission
+rate and the FP share the unnecessary-deferral rate. TPR, FNR (miss rate), TNR, FPR (false-alarm
+rate) and precision are ratios of those averaged shares. Writes confusion_matrix.json next to the trace.
 """
 from __future__ import annotations
 
@@ -71,7 +72,7 @@ for model, pols in counts.items():
                 rs = [v for k, v in sel.items() if k[1].split(":")[0] == f]
                 fam_share.append([sum(100.0 * v[i] / sum(v) for v in rs) / len(rs) for i in range(4)])
             share = [sum(s[i] for s in fam_share) / len(fam_share) for i in range(4)]
-            tp, tn, fp, fn = tot
+            tp, tn, fp, fn = share   # rates are ratios of the family-averaged shares
             out[model][pol][g] = {
                 "counts": dict(zip(CELLS, tot)), "share_pct": dict(zip(CELLS, share)),
                 "TPR": 100.0 * tp / (tp + fn) if tp + fn else None,

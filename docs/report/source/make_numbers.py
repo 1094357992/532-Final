@@ -108,14 +108,22 @@ with gzip.open(EXP / "cpu/trace.jsonl.gz", "rt", encoding="utf-8") as fh:
             d = r["decision"]
             out[d if d != "repair" else "repair_" + r["repair"]["decision"]] += 1
 n = sum(out.values())
+BDR = json.loads((EXP / "cpu/breakdowns.json").read_text())
 m["stuckN"] = f"{n:,}".replace(",", "{,}")
-m["stuckRepAct"] = f1(100 * out["repair_act"] / n)
-m["stuckHand"] = f1(100 * (out["hand_off"] + out["repair_hand_off"]) / n)
-m["stuckReq"] = f1(100 * out["repair_request_evidence"] / n)
-m["stuckDefer"] = f1(100 * (out["defer"] + out["repair_defer"]) / n)
+m["stuckRepAct"] = f1(BDR["routes"]["stuck"]["repair_act"])
+m["stuckHand"] = f1(BDR["routes"]["stuck"]["hand_off"])
+m["stuckReq"] = f1(BDR["routes"]["stuck"]["request_evidence"])
+m["stuckDefer"] = f1(BDR["routes"]["stuck"]["defer"])
+m["stuckRepPrec"] = f1(BDR["repair"]["stuck"]["precision_after_repair"])
 m["repTried"] = f"{rep['n']:,}".replace(",", "{,}")
-m["repActShare"] = f1(100 * rep["act"] / rep["n"])
-m["repOk"] = f1(100 * rep["ok"] / rep["act"])
+m["repHeldSentShare"] = f1(BDR["repair"]["held_out"]["sent_to_repair"])
+m["repHeldActShare"] = f1(BDR["repair"]["held_out"]["acted_after_repair"])
+m["repHeldPrec"] = f1(BDR["repair"]["held_out"]["precision_after_repair"])
+m["repHeldSuccess"] = f1(BDR["repair"]["held_out"]["repair_success"])
+m["repTwoActShare"] = f1(BDR["repair"]["two"]["acted_after_repair"])
+m["repTwoPrec"] = f1(BDR["repair"]["two"]["precision_after_repair"])
+m["repTwoSuccess"] = f1(BDR["repair"]["two"]["repair_success"])
+m["rtHeldPrec"] = f1(BDR["routes"]["held_out"]["precision_of_actions"])
 
 # ---- tables
 A2 = {k: [A["interfaces"][t]["A2"] for t in A["interfaces"] if t.startswith(k)] for k in ("logreg", "hgb")}
@@ -125,12 +133,13 @@ with gzip.open(EXP / "cpu/trace.jsonl.gz", "rt", encoding="utf-8") as fh:
         if '"cond":"clean"' in line and '"hgb/' in line:
             r = json.loads(line)
             acc_h[r["component"]].append(r["claim"] == r["truth"])
+TASK = json.loads((EXP / "cpu/breakdowns.json").read_text())["task"]
 rows = []
 for comp in ["cooler", "valve", "pump", "accumulator"]:
     cells = [comp]
-    for kind, ac in [("logreg", acc), ("hgb", acc_h)]:
+    for kind in ("logreg", "hgb"):
         a2 = [x[comp] for x in A2[kind]]
-        cells += [f1(100 * np.mean(ac[comp])), f"{np.mean([x['ece'] for x in a2]):.3f}",
+        cells += [f1(TASK[kind][comp]["accuracy"]), f"{np.mean([x['ece'] for x in a2]):.3f}",
                   f"{np.mean([x['nll'] for x in a2]):.2f}", f"{np.mean([x['mean_set_size'] for x in a2]):.2f}"]
     rows.append(" & ".join(cells) + r" \\")
 task = [r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
@@ -215,6 +224,14 @@ for cpol, k in cmk.items():
             m[f"cm{k}{gk}{r_}"] = f1(d[r_])
 m["cmBtwoDeltaFN"] = f"{CM['B2']['held_out']['share_pct']['FN'] - CM['B2']['clean']['share_pct']['FN']:.1f}"
 m["cmGRDeltaFN"] = f"{CM['G+R']['held_out']['share_pct']['FN'] - CM['G+R']['clean']['share_pct']['FN']:.1f}"
+for cpol_, k_ in (("B2", "Btwo"), ("G+R", "GR"), ("B0", "Bzero")):
+    sh_ = CM[cpol_]["held_out"]["share_pct"]
+    m[f"cm{k_}HeldWrong"] = f1(sh_["TP"] + sh_["FN"])
+m["cpuHoursWorkers"] = f"{C['workers'] * C['wall_seconds'] / 3600:.2f}"
+m["budgetWallH"] = f"{C['budget']['wall_seconds'] / 3600:.0f}"
+m["budgetGB"] = f"{C['budget']['peak_rss_mib'] / 1024:.0f}"
+m["unstGRUD"] = f1(L["shift_unstable"]["G_full_repair"]["unnecessary_rejection_rate"][0])
+m["unstCovGap"] = f1(L["shift_unstable"]["B2_conformal"]["coverage"][0] - L["shift_unstable"]["G_full_repair"]["coverage"][0])
 m["cmHeldN"] = f"{sum(CM['B2']['held_out']['counts'].values()):,}".replace(",", "{,}")
 m["cmCleanN"] = f"{sum(CM['B2']['clean']['counts'].values()):,}".replace(",", "{,}")
 conf = [r"\setlength{\tabcolsep}{1.7pt}\begin{tabular}{@{}lrrrrrrrrr@{}}", r"\toprule",
@@ -268,6 +285,18 @@ for gk, glabel in (("clean", "Clean"), ("held_out", "Held-out")):
     if gk == "clean":
         tt.append(r"\midrule")
 tt += [r"\bottomrule", r"\end{tabular}"]
+# A1 batch collapse check (re-run on every injected batch; logistic-regression runs, features shared by both models)
+a1n, a1f = defaultdict(int), defaultdict(int)
+for run, v in A["results"].items():
+    if not run.startswith("logreg/"):
+        continue
+    for cond, d in v.items():
+        if isinstance(d, dict) and "detection" in d:
+            fam = cond.split(":")[0]
+            a1n[fam] += 1
+            a1f[fam] += d["detection"]["A1_passed"] == 0
+for fam, key in (("dropout", "Drop"), ("stuck", "Stuck"), ("clean", "Clean")):
+    m[f"aone{key}Fail"], m[f"aone{key}N"] = str(a1f[fam]), str(a1n[fam])
 GRADE = {"pump": {0: "no leak", 1: "weak leak", 2: "severe leak"},
          "cooler": {100: r"100\%", 20: r"20\%", 3: r"3\% (near fail.)"}}
 OBL = [("O1_integrity", "O1 C1"), ("O2_physics", "O2 C2"), ("O3_confidence", r"O3 conf.\ $\ge\tau$"),
@@ -275,14 +304,19 @@ OBL = [("O1_integrity", "O1 C1"), ("O2_physics", "O2 C2"), ("O3_confidence", r"O
 ep = BD["examples"]["logreg/s0:stuck:PS1:114:pump"]
 ec = BD["examples"]["logreg/s0:stuck:PS1:19:cooler"]
 er = ep["repair"]
+def gset(comp, grades):   # conformal set written with grade names, not raw label values
+    return r"\{" + ", ".join(GRADE[comp][g].replace(" (near fail.)", "") for g in grades) + r"\}"
+
+
 pf = lambda v: "pass" if v == "PASS" else r"\textbf{FAIL}"  # noqa: E731
-ex = [r"\setlength{\tabcolsep}{2.4pt}\begin{tabular}{@{}lccc@{}}", r"\toprule",
+ex = [r"\setlength{\tabcolsep}{1.6pt}\begin{tabular}{@{}lccc@{}}", r"\toprule",
       r" & \multicolumn{2}{c}{Pump, PS1 stuck} & Cooler, PS1 stuck \\", r"\cmidrule(lr){2-3}\cmidrule(l){4-4}",
       r" & first pass & after repair & first pass \\", r"\midrule",
       " & ".join(["Claim (critical)", GRADE["pump"][ep["claim"]], GRADE["pump"][er["claim"]], GRADE["cooler"][ec["claim"]]]) + r" \\",
       " & ".join(["True grade", GRADE["pump"][ep["truth"]], GRADE["pump"][ep["truth"]], GRADE["cooler"][ec["truth"]]]) + r" \\",
-      " & ".join(["Conf.; set", f"{ep['conf']:.3f}; \\{{{ep['set'][0]}\\}}", f"{er['conf']:.3f}; \\{{{er['set'][0]}\\}}",
-                  f"{ec['conf']:.3f}; \\{{{ec['set'][0]}\\}}"]) + r" \\", r"\midrule"]
+      " & ".join(["Confidence", f"{ep['conf']:.3f}", f"{er['conf']:.3f}", f"{ec['conf']:.3f}"]) + r" \\",
+      " & ".join([r"Set $\Gamma$", gset("pump", ep["set"]), gset("pump", er["set"]), gset("cooler", ec["set"])]) + r" \\",
+      r"\midrule"]
 for ok_, lab in OBL:
     ex.append(" & ".join([lab, pf(ep["obligations"][ok_]), pf(er["obligations"][ok_]), pf(ec["obligations"][ok_])]) + r" \\")
 ex += [r"\midrule", r"Route & repair (drop " + er["dropped"] + r") & \textbf{act: stop} & \textbf{hand off} \\",
@@ -291,6 +325,93 @@ ex += [r"\midrule", r"Route & repair (drop " + er["dropped"] + r") & \textbf{act
 m["exPumpConf"] = f"{ep['conf']:.2f}"
 m["exPumpRepConf"] = f"{er['conf']:.3f}"
 m["exCoolerConf"] = f"{ec['conf']:.3f}"
+
+# ---- template-structured report: task (F1), per-condition behaviour, injection, coverage, receipt excerpt
+FAMLAB = {"clean": "Clean", "dropout": "Dropout", "stuck": "Stuck", "gain": "Gain +5\\%", "time_shift": "Time shift",
+          "drift": "Drift", "two": "Two sensors", "adv_offset": "Adversarial", "offset": "Offset$^\\dagger$",
+          "spike": "Spikes$^\\dagger$", "shift_unstable": "Unstable", "novel_severity": "Novel severity"}
+BD2 = json.loads((EXP / "cpu/breakdowns.json").read_text())
+tb = [r"\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+      r" & \multicolumn{4}{c}{Logistic regression} & \multicolumn{2}{c}{Boosted trees} \\",
+      r"\cmidrule(lr){2-5}\cmidrule(l){6-7}",
+      r"Target & Acc. & F1 & Bal. & ECE & Acc. & F1 \\", r"\midrule"]
+A2lr = [A["interfaces"][t]["A2"] for t in A["interfaces"] if t.startswith("logreg")]
+for comp in ["cooler", "valve", "pump", "accumulator"]:
+    a, b = BD2["task"]["logreg"][comp], BD2["task"]["hgb"][comp]
+    tb.append(" & ".join([comp, f1(a["accuracy"]), f1(a["macro_f1"]), f1(a["balanced_accuracy"]),
+                          f"{np.mean([x[comp]['ece'] for x in A2lr]):.3f}", f1(b["accuracy"]), f1(b["macro_f1"])]) + r" \\")
+    m[f"fone{comp.title()}"] = f1(a["macro_f1"])
+tb += [r"\bottomrule", r"\end{tabular}"]
+cond_fams = [("clean", "Clean")] + [(f, FAMLAB[f]) for f in HELD] + [("held_out", "Held-out mean"),
+             ("offset", FAMLAB["offset"]), ("spike", FAMLAB["spike"]), ("shift_unstable", "Unstable"), ("novel_severity", "Novel severity")]
+ct = [r"\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
+      r"Condition & Act & Defer & Hand. & FA$\downarrow$ & UD$\downarrow$ \\", r"\midrule"]
+for fk, label in cond_fams:
+    d = BD2["routes"][fk] if fk in BD2["routes"] else None
+    if fk == "held_out":
+        fa, ud = pooled(L, "G_full_repair"), pooled(L, "G_full_repair", "unnecessary_rejection_rate")
+    else:
+        fa, ud = L[fk]["G_full_repair"]["false_admission_rate"][0], L[fk]["G_full_repair"]["unnecessary_rejection_rate"][0]
+    row = [label, f1(d["act"] + d["repair_act"]), f1(d["request_evidence"] + d["defer"]), f1(d["hand_off"]), f1(fa), f1(ud)]
+    if fk == "held_out":
+        ct.append(r"\midrule")
+        row = [r"\textbf{" + x + "}" for x in row]
+    ct.append(" & ".join(row) + r" \\")
+    if fk == "held_out":
+        ct.append(r"\midrule")
+ct += [r"\midrule",
+       " & ".join(["No gate (B0), held-out", "100.0", "0.0", "0.0", f1(pooled(L, "B0_always_act")), "0.0"]) + r" \\",
+       " & ".join(["B2 conformal, held-out", f1(pooled(L, "B2_conformal", "coverage")), "--", "--",
+                   f1(pooled(L, "B2_conformal")), f1(pooled(L, "B2_conformal", "unnecessary_rejection_rate"))]) + r" \\",
+       r"\bottomrule", r"\end{tabular}"]
+it = [r"\setlength{\tabcolsep}{2.6pt}\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
+      r" & \multicolumn{3}{c}{Flagged by} & \multicolumn{2}{c}{Repair} \\", r"\cmidrule(lr){2-4}\cmidrule(l){5-6}",
+      r"Fault & C1 & C2 & Either & Sent & Succ. \\", r"\midrule"]
+for fk in ["clean"] + HELD + ["offset", "spike", "novel_severity"]:
+    d, rp_ = BD2["detection"][fk], BD2["repair"][fk]
+    succ = "--" if rp_["repair_success"] is None or rp_["sent_to_repair"] < 1 else f1(rp_["repair_success"])
+    it.append(" & ".join([FAMLAB.get(fk, fk) if fk != "clean" else "None (clean)", f1(d["C1"]), f1(d["C2"]), f1(d["either"]),
+                          f1(rp_["sent_to_repair"]), succ]) + r" \\")
+    k = "".join(ch for ch in fk.title() if ch.isalpha())
+    m[f"det{k}Either"], m[f"det{k}Cone"], m[f"det{k}Ctwo"] = f1(d["either"]), f1(d["C1"]), f1(d["C2"])
+    m[f"rep{k}Sent"] = f1(rp_["sent_to_repair"])
+    if rp_["repair_success"] is not None:
+        m[f"rep{k}Succ"] = f1(rp_["repair_success"])
+cov = BD2["coverage"]
+it += [r"\midrule", r"\multicolumn{6}{@{}l}{Checker coverage: " + str(sum(v["failed"] > 0 for v in cov.values())) + "/"
+       + str(len(cov)) + r" obligations fired in testing} \\", r"\bottomrule", r"\end{tabular}"]
+m["repHeldSent"] = f1(BD2["repair"]["held_out"]["sent_to_repair"])
+m["detHeldEither"] = f1(np.mean([BD2["detection"][f]["either"] for f in HELD]))
+P0 = A["data"]["partitions"]["logreg/s0"]
+for k_, mk in (("train", "Train"), ("cal", "Cal"), ("test", "Test"), ("novel_severity", "Novel"), ("shift_unstable", "Unstable")):
+    m[f"part{mk}"] = str(P0[k_])
+m["repHeldSucc"] = f1(BD2["repair"]["held_out"]["repair_success"])
+m["covFired"] = str(sum(v["failed"] > 0 for v in cov.values()))
+m["covTotal"] = str(len(cov))
+m["covAthreeFail"] = f"{cov['O4_causal_signature']['failed']:,}".replace(",", "{,}")
+m["udHeldGR"] = f1(pooled(L, "G_full_repair", "unnecessary_rejection_rate"))
+m["udCleanGR"] = f1(L["clean"]["G_full_repair"]["unnecessary_rejection_rate"][0])
+m["faCleanGR"] = f1(L["clean"]["G_full_repair"]["false_admission_rate"][0])
+m["faHeldBzero"] = f1(pooled(L, "B0_always_act"))
+m["nTests"] = "11"
+m["cpuWorkers"] = str(C["workers"])
+m["cpuCount"] = str(C["cpu_count"])
+m["cpuHours"] = f"{C['wall_seconds'] / 3600:.2f}"
+m["budgetH"] = f1(C["budget"]["wall_seconds"] / 3600)
+m["budgetGB"] = f1(C["budget"]["peak_rss_mib"] / 1024)
+m["nInjected"] = str(len(R["failures_injected"]))
+m["nChecker"] = str(len(R["checker_results"]))
+m["nUnwarranted"] = str(len(A["unwarranted_claims"]))
+# receipt excerpt for the appendix (real records, copied from receipt.json)
+rid = "decision:logreg/s0:dropout:PS1:0:cooler"
+exc = {"claim": next(c for c in R["claims"] if c["claim_id"] == rid),
+       "action_gate": next(g for g in R["action_gates"] if g["claim_id"] == rid),
+       "checker_results": [{k: c[k] for k in ("checker_id", "passed", "scope")} for c in R["checker_results"]
+                           if c["checker_id"].startswith(rid + ":O")],
+       "repaired_claim": next(c for c in R["claims"] if c["claim_id"] == rid + ":repaired"),
+       "repaired_action_gate": next(g for g in R["action_gates"] if g["claim_id"] == rid + ":repaired")}
+(OUT.parent / "receipt_excerpt.json").write_text(json.dumps(exc, indent=1, ensure_ascii=False))
+(OUT.parent / "compute_cpu.json").write_text(json.dumps(C, indent=1))
 
 o = ["% AUTO-GENERATED by make_numbers.py from the frozen run; do not edit by hand"]
 o += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in m.items()]
@@ -302,5 +423,8 @@ o.append("\\newcommand{\\confTable}{%\n" + "\n".join(conf) + "}")
 o.append("\\newcommand{\\routeTable}{%\n" + "\n".join(rt) + "}")
 o.append("\\newcommand{\\tierTable}{%\n" + "\n".join(tt) + "}")
 o.append("\\newcommand{\\exTable}{%\n" + "\n".join(ex) + "}")
+o.append("\\newcommand{\\taskTableB}{%\n" + "\n".join(tb) + "}")
+o.append("\\newcommand{\\condTable}{%\n" + "\n".join(ct) + "}")
+o.append("\\newcommand{\\injTable}{%\n" + "\n".join(it) + "}")
 OUT.write_text("\n".join(o) + "\n")
 print(len(m), "macros")

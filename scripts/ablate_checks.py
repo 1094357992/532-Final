@@ -7,9 +7,11 @@ only some checks is re-applied exactly: a claim acts iff every required obligati
 kept returned PASS (fail-closed: NOT_IMPLEMENTED or ERROR is not PASS). Repair needs both
 C1 (to name the sensor) and C2 (the repair guard), so repair rows exist only when both are kept.
 
-Rates are computed per run (model/seed x injected condition) and averaged within each fault
-family, the same way as summary.json, so the rows for the full gate, single-check ablations
-and B2 reproduce the main evaluation. Writes check_ablation.json next to the trace.
+Shares (false admission, coverage, wrong claims, unnecessary deferral; % of claims) are computed
+per run (model/seed x injected condition), averaged over the runs of a fault family, and then over
+the seven held-out families with equal weight, the same way as summary.json, so the rows for the
+full gate, single-check ablations and B2 reproduce the main evaluation. Miss rate (FA / wrong) and
+false-alarm rate (UD / correct) are ratios of those averaged shares. Writes check_ablation.json next to the trace.
 """
 from __future__ import annotations
 
@@ -76,10 +78,14 @@ for model, pols in counts.items():
         for (seed, cond), (n, a, wa, w, cb) in runs.items():
             fams[cond.split(":")[0]].append({
                 "false_admission": rate(wa, n), "coverage": rate(a, n),
-                "miss_rate": rate(wa, w), "false_alarm_rate": rate(cb, n - w),
-                "unnecessary_deferral": rate(cb, n)})
+                "wrong": rate(w, n), "unnecessary_deferral": rate(cb, n)})
         per_fam = {f: {k: mean([x[k] for x in xs]) for k in xs[0]} for f, xs in fams.items()}
         held = {k: mean([per_fam[f][k] for f in HELD]) for k in per_fam["clean"]}
+        for d in list(per_fam.values()) + [held]:
+            # ratios of the averaged shares, so they agree with the confusion-matrix cells
+            d["miss_rate"] = 100.0 * d["false_admission"] / d["wrong"] if d["wrong"] else None
+            d["false_alarm_rate"] = (100.0 * d["unnecessary_deferral"] / (100.0 - d["wrong"])
+                                     if d["wrong"] < 100 else None)
         out[model][name] = {"families": per_fam, "held_out": held}
 (RUN / "check_ablation.json").write_text(json.dumps(out, indent=1))
 
